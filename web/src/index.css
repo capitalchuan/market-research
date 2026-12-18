@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,480;6..72,620&display=swap");
 
 :root {
   font-family:
@@ -103,4 +103,195 @@ a {
   letter-spacing: 0.04em;
   line-height: 1.1;
   color: #232946;
+}
+
+/* 标的总览沿用现金贷台账的字体和版式，颜色用当前主题变量。 */
+.cashloan-ledger {
+  --cl-ink: #232946;
+  --cl-muted: #6d6256;
+  --cl-line: #d9cbb6;
+  --cl-link: #232946;
+  --cl-soft: #f0f0f0;
+  --cl-paper: #fff;
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--cl-ink);
+  font-family: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.cashloan-ledger button,
+.cashloan-ledger input {
+  font: inherit;
+  color: inherit;
+}
+.cashloan-ledger a {
+  color: var(--cl-link);
+}
+.cashloan-ledger .kicker {
+  margin: 0 0 6px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--cl-muted);
+}
+.cashloan-ledger .country-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+.cashloan-ledger h2 {
+  margin: 0;
+  font-family: "Newsreader", "Songti SC", "Source Han Serif SC", "Noto Serif SC", serif;
+  font-weight: 480;
+  font-size: 44px;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--cl-ink);
+}
+.cashloan-ledger .badge {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--cl-ink);
+  background: var(--cl-soft);
+}
+.cashloan-ledger .market {
+  background: var(--cl-soft);
+  border-left: 4px solid var(--cl-ink);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+}
+.cashloan-ledger .meta {
+  margin: 0 0 8px;
+  color: var(--cl-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.cashloan-ledger .fine {
+  display: block;
+  margin-top: 3px;
+  color: var(--cl-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+.cashloan-ledger a.fine {
+  color: var(--cl-link);
+}
+.cashloan-ledger .block {
+  margin: 22px 0 28px;
+}
+.cashloan-ledger h3 {
+  margin: 0 0 8px;
+  font-family: "Newsreader", "Songti SC", "Source Han Serif SC", "Noto Serif SC", serif;
+  font-weight: 620;
+  font-size: 22px;
+  color: var(--cl-ink);
+}
+.cashloan-ledger .table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--cl-ink);
+}
+.cashloan-ledger table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.cashloan-ledger th,
+.cashloan-ledger td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--cl-line);
+  vertical-align: top;
+  font-size: 14px;
+  font-weight: 400;
+}
+.cashloan-ledger th {
+  font-size: 12px;
+  color: var(--cl-muted);
+  font-weight: 600;
+}
+.cashloan-ledger .numcell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.cashloan-ledger .namebtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--cl-link);
+  cursor: pointer;
+}
+.cashloan-ledger button.namebtn:hover {
+  text-decoration: underline;
+}
+.cashloan-ledger .namebtn:hover {
+  color: var(--cl-link);
+}
+.cashloan-ledger .fact {
+  margin: 0;
+}
+.cashloan-ledger .fact dt {
+  color: var(--cl-muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.cashloan-ledger .fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.cashloan-ledger .fact {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cl-line);
+}
+.cashloan-ledger .empty {
+  padding: 18px;
+  border: 1px dashed var(--cl-line);
+  color: var(--cl-muted);
+}
+.cashloan-ledger .review,
+.cashloan-ledger .source {
+  border-top: 1px solid var(--cl-line);
+  padding: 10px 0;
+}
+.cashloan-ledger .review h4,
+.cashloan-ledger .source strong {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cashloan-ledger .review p,
+.cashloan-ledger .source p {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.cashloan-ledger table.disclose {
+  min-width: 1080px;
+}
+.cashloan-ledger table.disclose td:nth-child(1) { min-width: 12em; }
+.cashloan-ledger table.disclose td:nth-child(2) { min-width: 14em; }
+.cashloan-ledger table.disclose th:nth-child(3),
+.cashloan-ledger table.disclose td:nth-child(3) { min-width: 5.5em; width: 5.5em; white-space: nowrap; }
+.cashloan-ledger table.disclose td:nth-child(4),
+.cashloan-ledger table.disclose td:nth-child(6),
+.cashloan-ledger table.disclose td:nth-child(7) { min-width: 14em; }
+@container (max-width: 640px) {
+  .cashloan-ledger h2 { font-size: 32px; }
+  .cashloan-ledger .country-head { display: block; }
 }

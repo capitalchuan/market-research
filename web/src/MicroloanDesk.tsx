@@ -1,21 +1,17 @@
 /**
  * 个人现金贷主入口：国家总览 → 标的总览 → 已投平台。
+ * 标的总览按国家打开现金贷台账里的运营商和应用，不再单列生态。
  * 首页公开总量、已投国家和打分。底层平台名称仍要登录。登录与原先邮箱密码同一套。
  */
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { ClaimLoginHost, InvestedGate, LoginButton, useCanViewInvested } from "./ClaimLogin";
 import { readCountryCodeFromHash, writeCountryHash } from "./countryPage";
 import { countryLabel, translate, useLocale, type Lang } from "./locale";
 import { en } from "./enSurface";
-import { COMPANY_CHANNEL_LABEL, COMPANY_TAG_ORDER, companiesIn, type CompanyCard, type CompanyFact } from "./data/cashloanCompanies";
-import { INST_ECO_BUCKETS, instEcoForCountry, type InstEcoItem } from "./data/cashloanInstEco";
+import { CashloanLedgerView } from "./CashloanLedger";
 import { scoreCashloanMacro } from "./data/cashloanMacroScore";
 import { COUNTRY_MACRO } from "./data/countryMacro";
-import {
-  LICENSE_CREDIT_PRIORITY,
-  type LicenseCreditEntry,
-} from "./data/countryLicenseCreditPriority";
-import { FINTECH_STOCK_QUOTES } from "./data/fintechStockQuotes";
 import { COUNTRY_LABEL_ZH, NBFC_STATS } from "./data/nbfcCountryStats";
 import {
   formatUsdCompact,
@@ -24,41 +20,23 @@ import {
   type HoldingFacility,
   type HoldingProducer,
 } from "./data/producerHoldings";
-import { STORE_RANK_FINANCE, type StoreRankEntry } from "./data/storeRankFinance";
 import { summarizeNbfcForCountry } from "./data/countryZoomDetails";
 import { FullMarketChoropleth } from "./FullMarketChoropleth";
-import { FigureText, ScreenSegChip, ScreenSegTrack } from "./HeatMapChrome";
+import { ScreenSegChip, ScreenSegTrack } from "./HeatMapChrome";
 import { Button, Row, Stack, Text, useCanvasState, useHostTheme } from "./shims/cursor-canvas";
 
 type Step = "size" | "screen" | "book";
-
-const STORE_TOP_N = 20;
 
 type CountryRow = {
   code: string;
   name: string;
   loanBn: number;
   score: number | null;
-  candidateCount: number;
   investedCount: number;
 };
 
 function countryName(code: string, lang: Lang): string {
   return countryLabel(code, lang);
-}
-
-function norm(s: string): string {
-  return s.toLowerCase().replace(/\s+/g, "").replace(/[（(].*$/, "");
-}
-
-function namesTouch(a: string, b: string): boolean {
-  const na = norm(a);
-  const nb = norm(b);
-  if (na.length >= 2 && nb.length >= 2 && (na.includes(nb) || nb.includes(na))) return true;
-  const tokens = (s: string) => s.split(/[^a-z0-9\u4e00-\u9fff]+/).filter((t) => t.length >= 4);
-  const ta = tokens(na);
-  const tb = tokens(nb);
-  return ta.some((t) => tb.some((u) => t === u || t.includes(u) || u.includes(t)));
 }
 
 function loanBookByCode(): Record<string, number> {
@@ -70,20 +48,8 @@ function loanBookByCode(): Record<string, number> {
   return out;
 }
 
-function rosterIn(code: string): LicenseCreditEntry[] {
-  return LICENSE_CREDIT_PRIORITY.entries
-    .filter((e) => e.market === code && e.crmStatus !== "rail")
-    .sort((a, b) => (a.priority ?? 9) - (b.priority ?? 9) || a.nameZh.localeCompare(b.nameZh, "zh"));
-}
-
 function producersIn(code: string): HoldingProducer[] {
   return PRODUCER_HOLDINGS.producers.filter((p) => p.countries.includes(code));
-}
-
-function matchesInvested(code: string, label: string): HoldingProducer | undefined {
-  return producersIn(code).find(
-    (p) => namesTouch(label, p.name) || namesTouch(label, p.entity) || namesTouch(label, p.id),
-  );
 }
 
 function fmtPct(n: number | null): string {
@@ -141,15 +107,6 @@ function MicroloanDeskBody() {
   }, [macroCode, lang]);
 
   const loan = useMemo(() => loanBookByCode(), []);
-  const storeByCountry = useMemo(() => {
-    const out: Record<string, StoreRankEntry[]> = {};
-    for (const e of STORE_RANK_FINANCE.entries) {
-      if (e.rank > STORE_TOP_N || (e.store !== "ios" && e.store !== "gp")) continue;
-      (out[e.country] ??= []).push(e);
-    }
-    for (const list of Object.values(out)) list.sort((a, b) => a.rank - b.rank);
-    return out;
-  }, []);
 
   const rows = useMemo<CountryRow[]>(() => {
     const codes = new Set<string>([
@@ -159,17 +116,11 @@ function MicroloanDeskBody() {
     const list: CountryRow[] = [];
     for (const code of codes) {
       const score = scoreCashloanMacro(code);
-      const stocks = FINTECH_STOCK_QUOTES.items.filter(
-        (it) => it.country === code || it.markets?.includes(code),
-      ).length;
-      const apps = storeByCountry[code]?.length ?? 0;
-      const roster = rosterIn(code).length;
       list.push({
         code,
         name: countryName(code, lang),
         loanBn: loan[code] ?? 0,
         score,
-        candidateCount: roster + stocks + apps,
         investedCount: producersIn(code).length,
       });
     }
@@ -184,7 +135,7 @@ function MicroloanDeskBody() {
       return a.name.localeCompare(b.name, lang === "en" ? "en" : "zh");
     });
     return list;
-  }, [loan, storeByCountry, canSeeInvested, lang]);
+  }, [loan, canSeeInvested, lang]);
 
   const noUsd = rows.filter((r) => r.loanBn <= 0);
   const selected = rows.find((r) => r.code === country) ?? null;
@@ -202,9 +153,8 @@ function MicroloanDeskBody() {
     setStep("screen");
   }
 
-  function openBook(id: string) {
-    setProducerId(id);
-    setStep("book");
+  function openScreen() {
+    setStep("screen");
   }
 
   return (
@@ -216,10 +166,7 @@ function MicroloanDeskBody() {
           <ScreenSegChip
             label={t("标的总览")}
             active={step === "screen"}
-            onClick={() => {
-              setStep("screen");
-              if (!country && rows[0]) setCountry(rows[0].code);
-            }}
+            onClick={openScreen}
           />
           <ScreenSegChip label={t("已投平台")} active={step === "book"} onClick={() => setStep("book")} />
         </ScreenSegTrack>
@@ -275,18 +222,7 @@ function MicroloanDeskBody() {
       ) : null}
 
       {step === "screen" ? (
-        <ScreenStep
-          rows={rows}
-          selected={selected}
-          onSelect={setCountry}
-          onMonitor={openBook}
-          onOpenMacro={(code) => {
-            setCountry(code);
-            setMacroCode(code);
-            setStep("size");
-          }}
-          panel={panel}
-        />
+        <ScreenStep rows={rows} selected={selected} onSelect={setCountry} panel={panel} />
       ) : null}
 
       {step === "book" ? (
@@ -387,333 +323,173 @@ function SizeStep({
   );
 }
 
-function CompanyFactLines({ label, facts }: { label: string; facts: CompanyFact[] }) {
-  const theme = useHostTheme();
-  if (!facts.length) return null;
-  return (
-    <div style={{ fontSize: 13, fontWeight: 400, color: theme.text.secondary, lineHeight: 1.5 }}>
-      <span style={{ color: theme.text.tertiary }}>{label} </span>
-      {facts.map((fact, index) => (
-        <span key={`${label}-${index}`}>
-          {index ? " · " : null}
-          <FigureText text={fact.text} />
-          <span style={{ color: theme.text.tertiary }}> {en(`（${fact.source}）`)}</span>
-        </span>
-      ))}
-    </div>
-  );
-}
-
-const HOLDING_SOURCE = /已投|投委会|持仓|Potential Investment|IC Report|monthly_summary|授信报告|投资案例/;
-
-function isHoldingFact(fact: CompanyFact): boolean {
-  return HOLDING_SOURCE.test(fact.source) || fact.text.startsWith("本基金投资");
-}
-
-function isPublicCompany(card: CompanyCard): boolean {
-  if (card.channels.some((ch) => ch !== "invested")) return true;
-  return card.iosRanks.length > 0 || card.listing != null;
-}
-
-function CompanyCardView({
-  card,
-  onMonitor,
-}: {
-  card: CompanyCard;
-  onMonitor: (producerId: string) => void;
-}) {
-  const theme = useHostTheme();
-  const { t } = useLocale();
-  const canSeeInvested = useCanViewInvested();
-  const invested = canSeeInvested && card.investedId
-    ? PRODUCER_HOLDINGS.producers.find((p) => p.id === card.investedId)
-    : undefined;
-  const tags = COMPANY_TAG_ORDER.filter((ch) => card.channels.includes(ch) && (canSeeInvested || ch !== "invested"));
-  const license = canSeeInvested ? card.license : card.license.filter((fact) => !isHoldingFact(fact));
-  const scale = canSeeInvested ? card.scale : card.scale.filter((fact) => !isHoldingFact(fact));
-  const quality = canSeeInvested ? card.quality : card.quality.filter((fact) => !isHoldingFact(fact));
-  const book = canSeeInvested ? card.book : card.book.filter((fact) => !isHoldingFact(fact));
-  const holdingHidden = !canSeeInvested && (card.investedId != null || card.channels.includes("invested"));
-  return (
-    <div style={{ padding: "4px 0 16px" }}>
-      <Row gap={8} align="center" wrap>
-        <Text weight="semibold">{en(card.name)}</Text>
-        {tags.map((ch) => (
-          <span
-            key={ch}
-            style={{
-              fontSize: 11,
-              lineHeight: "18px",
-              padding: "0 6px",
-              borderRadius: 4,
-              border: `1px solid ${theme.stroke.tertiary}`,
-              color: theme.text.secondary,
-              whiteSpace: "nowrap",
-            }}
-          >
-            {t(COMPANY_CHANNEL_LABEL[ch])}
-          </span>
-        ))}
-        {holdingHidden ? <LoginButton /> : null}
-        {invested ? (
-          <Button size="sm" variant="primary" onClick={() => onMonitor(invested.id)}>
-            {`${t("去监控")} · ${invested.name}`}
-          </Button>
-        ) : null}
-      </Row>
-      {card.identity ? (
-        <div style={{ fontSize: 13, fontWeight: 400, color: theme.text.secondary, lineHeight: 1.5 }}>
-          <FigureText text={card.identity} />
-        </div>
-      ) : null}
-      <CompanyFactLines
-        label={t("iOS商店排名")}
-        facts={card.iosRanks.map((rank) => ({
-          text: `#${rank.rank} ${rank.appName} · ${rank.asOf}`,
-          source: rank.source,
-        }))}
-      />
-      <CompanyFactLines label={t("牌照")} facts={license} />
-      <CompanyFactLines label={t("规模")} facts={scale} />
-      <CompanyFactLines label={t("质量")} facts={quality} />
-      <CompanyFactLines label={t("财报")} facts={card.filing} />
-      {card.listing ? <CompanyFactLines label={t("上市")} facts={[card.listing]} /> : null}
-      <CompanyFactLines label={t("关系")} facts={book} />
-    </div>
-  );
-}
-
 function ScreenStep({
   rows,
   selected,
   onSelect,
-  onMonitor,
-  onOpenMacro,
   panel,
 }: {
   rows: CountryRow[];
   selected: CountryRow | null;
   onSelect: (code: string) => void;
-  onMonitor: (producerId: string) => void;
-  onOpenMacro: (code: string) => void;
   panel: CSSProperties;
 }) {
   const theme = useHostTheme();
   const { t } = useLocale();
+  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [pane, setPane] = useState<"target" | "eco">("target");
-  const [ecoBucket, setEcoBucket] = useState<(typeof INST_ECO_BUCKETS)[number]["id"]>("compliance");
+  const anchor = useRef<HTMLButtonElement>(null);
+  const [menuBox, setMenuBox] = useState<{ top: number; right: number } | null>(null);
   const q = query.trim().toLowerCase();
+  const ranked = [...rows].sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
   const visible = q
-    ? rows.filter((r) => {
+    ? ranked.filter((r) => {
         const zh = (COUNTRY_LABEL_ZH[r.code] ?? "").toLowerCase();
-        const en = countryLabel(r.code, "en").toLowerCase();
-        return zh.includes(q) || en.includes(q) || r.code.toLowerCase().includes(q);
+        const enName = countryLabel(r.code, "en").toLowerCase();
+        return zh.includes(q) || enName.includes(q) || r.code.toLowerCase().includes(q);
       })
-    : rows;
-  const canSeeInvested = useCanViewInvested();
-  const companies = selected
-    ? companiesIn(selected.code)
-        .filter((card) => canSeeInvested || isPublicCompany(card))
-        .sort((a, b) => {
-          if (canSeeInvested && a.investedId !== b.investedId) {
-            return Number(b.investedId != null) - Number(a.investedId != null);
-          }
-          const pa = a.priority ?? 9;
-          const pb = b.priority ?? 9;
-          if (pa !== pb) return pa - pb;
-          return a.name.localeCompare(b.name, "zh");
-        })
-    : [];
-  const androidMissing = selected
-    ? !STORE_RANK_FINANCE.entries.some((e) => e.country === selected.code && e.store === "gp" && e.rank <= STORE_TOP_N)
-    : false;
+    : ranked;
+
+  function toggleMenu() {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    const rect = anchor.current?.getBoundingClientRect();
+    if (rect) setMenuBox({ top: rect.bottom + 6, right: window.innerWidth - rect.right });
+    setOpen(true);
+  }
 
   return (
     <Stack gap={10}>
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(220px, 280px) minmax(0, 1fr)", gap: 12 }}>
-        <div style={{ ...panel, maxHeight: "72vh", overflow: "auto", padding: 0 }}>
-          <div
+      <div style={{ minWidth: 0 }}>
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <button
+            ref={anchor}
+            type="button"
+            aria-expanded={open}
+            onClick={toggleMenu}
             style={{
-              position: "sticky",
-              top: 0,
-              zIndex: 1,
-              padding: 8,
+              border: `1px solid ${theme.stroke.secondary}`,
+              borderRadius: 6,
               background: theme.bg.elevated,
-              borderBottom: `1px solid ${theme.stroke.tertiary}`,
+              color: theme.text.primary,
+              font: "inherit",
+              fontSize: 13,
+              padding: "6px 10px",
+              cursor: "pointer",
             }}
           >
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("搜索国家")}
+            {t("搜索国家")}
+          </button>
+        </div>
+        {open && menuBox
+          ? createPortal(
+          <>
+            <button
+              type="button"
               aria-label={t("搜索国家")}
+              onClick={() => setOpen(false)}
               style={{
-                width: "100%",
-                boxSizing: "border-box",
-                border: `1px solid ${theme.stroke.secondary}`,
-                borderRadius: 6,
-                background: theme.bg.editor,
-                color: theme.text.primary,
-                font: "inherit",
-                fontSize: 13,
-                padding: "6px 8px",
+                position: "fixed",
+                inset: 0,
+                zIndex: 40,
+                border: "none",
+                background: "transparent",
+                cursor: "default",
               }}
             />
-          </div>
-          {visible.length ? null : (
-            <div style={{ padding: "10px 12px", fontSize: 13, color: theme.text.tertiary }}>{t("无匹配国家")}</div>
-          )}
-          {visible.map((r) => {
-            const on = r.code === selected?.code;
-            return (
-              <button
-                key={r.code}
-                type="button"
-                onClick={() => onSelect(r.code)}
+            <div
+              style={{
+                ...panel,
+                position: "fixed",
+                top: menuBox.top,
+                right: menuBox.right,
+                zIndex: 41,
+                width: 280,
+                maxHeight: "72vh",
+                overflow: "auto",
+                padding: 0,
+              }}
+            >
+              <div
                 style={{
-                  display: "flex",
-                  width: "100%",
-                  gap: 8,
-                  alignItems: "baseline",
-                  textAlign: "left",
-                  padding: "8px 10px",
-                  border: "none",
+                  position: "sticky",
+                  top: 0,
+                  zIndex: 1,
+                  padding: 8,
+                  background: theme.bg.elevated,
                   borderBottom: `1px solid ${theme.stroke.tertiary}`,
-                  background: on ? theme.fill.tertiary : "transparent",
-                  color: theme.text.primary,
-                  cursor: "pointer",
-                  font: "inherit",
-                  fontSize: 13,
                 }}
               >
-                <span style={{ flex: 1 }}>{r.name}</span>
-                <span style={{ width: 36, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-                  {r.score == null ? "—" : Math.round(r.score)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <div style={{ minWidth: 0 }}>
-        <Stack gap={10}>
-          {!selected ? null : (
-            <>
-              <Row gap={10} align="center" wrap>
-                <Text weight="semibold">
-                  {selected.name} · {t("国家综合打分")} {selected.score == null ? "—" : Math.round(selected.score)}
-                </Text>
-                <Button size="sm" variant="primary" onClick={() => onOpenMacro(selected.code)}>
-                  {t("国家宏观")}
-                </Button>
-                <Text size="small" tone="tertiary">
-                  {t("公司")} {companies.length}
-                  {canSeeInvested ? ` · ${t("已投")} ${selected.investedCount}` : ""}
-                </Text>
-              </Row>
-              <ScreenSegTrack>
-                <ScreenSegChip label={t("标的")} active={pane === "target"} onClick={() => setPane("target")} />
-                <ScreenSegChip label={t("生态")} active={pane === "eco"} onClick={() => setPane("eco")} />
-              </ScreenSegTrack>
-              {pane === "target" ? (
-                <Stack gap={8}>
-                  {androidMissing ? (
-                    <Text size="small" tone="tertiary">
-                      {t("Android 商店排名本地未收录，下面只列 iOS Finance 免费榜。")}
-                    </Text>
-                  ) : null}
-                  {companies.length ? (
-                    <Stack gap={6}>
-                      {companies.map((card) => (
-                        <CompanyCardView key={card.id} card={card} onMonitor={onMonitor} />
-                      ))}
-                    </Stack>
-                  ) : (
-                    <Text size="small" tone="tertiary">{t("这一国没有对上的公司。")}</Text>
-                  )}
-                </Stack>
-              ) : (
-                <Stack gap={8}>
-                  <ScreenSegTrack>
-                    {INST_ECO_BUCKETS.map((bucket) => (
-                      <ScreenSegChip
-                        key={bucket.id}
-                        label={t(bucket.label)}
-                        active={ecoBucket === bucket.id}
-                        onClick={() => setEcoBucket(bucket.id)}
-                      />
-                    ))}
-                  </ScreenSegTrack>
-                  <EcoBuckets code={selected.code} bucketId={ecoBucket} panel={panel} onMonitor={onMonitor} />
-                </Stack>
+                <input
+                  autoFocus
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("搜索国家")}
+                  aria-label={t("搜索国家")}
+                  style={{
+                    width: "100%",
+                    boxSizing: "border-box",
+                    border: `1px solid ${theme.stroke.secondary}`,
+                    borderRadius: 6,
+                    background: theme.bg.editor,
+                    color: theme.text.primary,
+                    font: "inherit",
+                    fontSize: 13,
+                    padding: "6px 8px",
+                  }}
+                />
+              </div>
+              {visible.length ? null : (
+                <div style={{ padding: "10px 12px", fontSize: 13, color: theme.text.tertiary }}>{t("无匹配国家")}</div>
               )}
-            </>
+              {visible.map((r) => {
+                const on = r.code === selected?.code;
+                return (
+                  <button
+                    key={r.code}
+                    type="button"
+                    onClick={() => {
+                      onSelect(r.code);
+                      setOpen(false);
+                      setQuery("");
+                    }}
+                    style={{
+                      display: "flex",
+                      width: "100%",
+                      gap: 8,
+                      alignItems: "baseline",
+                      textAlign: "left",
+                      padding: "8px 10px",
+                      border: "none",
+                      borderBottom: `1px solid ${theme.stroke.tertiary}`,
+                      background: on ? theme.fill.tertiary : "transparent",
+                      color: theme.text.primary,
+                      cursor: "pointer",
+                      font: "inherit",
+                      fontSize: 13,
+                    }}
+                  >
+                    <span style={{ flex: 1 }}>{r.name}</span>
+                    <span style={{ width: 36, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+                      {r.score == null ? "—" : Math.round(r.score)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </>,
+          document.body,
+        ) : null}
+        <div style={{ minWidth: 0, marginTop: 8 }}>
+          {selected ? (
+            <CashloanLedgerView code={selected.code} />
+          ) : (
+            <p style={{ margin: "28px 0 0", fontSize: 14, color: theme.text.tertiary }}>还没有选择国家。用右上角的搜索打开一国。</p>
           )}
-        </Stack>
         </div>
       </div>
-    </Stack>
-  );
-}
-
-function EcoBuckets({
-  code,
-  bucketId,
-  panel,
-  onMonitor,
-}: {
-  code: string;
-  bucketId: (typeof INST_ECO_BUCKETS)[number]["id"];
-  panel: CSSProperties;
-  onMonitor: (producerId: string) => void;
-}) {
-  const bucket = INST_ECO_BUCKETS.find((b) => b.id === bucketId) ?? INST_ECO_BUCKETS[0];
-  const { lang, t } = useLocale();
-  const items = instEcoForCountry(code)[bucket.id];
-  const byType = new Map<string, InstEcoItem[]>();
-  for (const item of items) {
-    const list = byType.get(item.type) ?? [];
-    list.push(item);
-    byType.set(item.type, list);
-  }
-  const missing = bucket.types.filter((type) => !byType.has(type));
-  return (
-    <Stack gap={8}>
-      {bucket.types.filter((type) => byType.has(type)).map((type) => (
-        <Stack key={type} gap={6}>
-          <Text size="small" tone="secondary">
-            {t(type)}
-          </Text>
-          {byType.get(type)!.map((item) => {
-            const hit = matchesInvested(code, item.name);
-            return (
-              <div key={`${type}-${item.name}`} style={{ ...panel, padding: "8px 10px" }}>
-                <Row gap={8} align="center" wrap>
-                  <Text weight="semibold">{item.name}</Text>
-                  {hit ? (
-                    <InvestedGate>
-                      <Button size="sm" variant="primary" onClick={() => onMonitor(hit.id)}>
-                        {`${t("去监控")} · ${hit.name}`}
-                      </Button>
-                    </InvestedGate>
-                  ) : null}
-                </Row>
-                {item.extra ? (
-                  <Text size="small" tone="tertiary">
-                    {item.extra}
-                  </Text>
-                ) : null}
-              </div>
-            );
-          })}
-        </Stack>
-      ))}
-      {missing.length ? (
-        <Text size="small" tone="tertiary">
-          {missing.map((type) => t(type)).join(lang === "en" ? ", " : "、")}
-          {lang === "en" ? " not on file" : "未收录"}
-        </Text>
-      ) : null}
     </Stack>
   );
 }
@@ -844,6 +620,20 @@ function countryNameFromZh(zh: string, lang: Lang): string {
   if (lang !== "en") return zh;
   const code = Object.entries(COUNTRY_LABEL_ZH).find(([, name]) => name === zh)?.[0];
   return code ? countryLabel(code, "en") : zh;
+}
+
+function norm(s: string): string {
+  return s.toLowerCase().replace(/\s+/g, "").replace(/[（(].*$/, "");
+}
+
+function namesTouch(a: string, b: string): boolean {
+  const na = norm(a);
+  const nb = norm(b);
+  if (na.length >= 2 && nb.length >= 2 && (na.includes(nb) || nb.includes(na))) return true;
+  const tokens = (s: string) => s.split(/[^a-z0-9\u4e00-\u9fff]+/).filter((t) => t.length >= 4);
+  const ta = tokens(na);
+  const tb = tokens(nb);
+  return ta.some((t) => tb.some((u) => t === u || t.includes(u) || u.includes(t)));
 }
 
 function facilityProducer(f: HoldingFacility): HoldingProducer | undefined {
