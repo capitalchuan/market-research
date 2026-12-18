@@ -347,7 +347,7 @@ function MacroScoreMark({ code }: { code: string }) {
   const score = scoreCashloanMacro(code);
   return (
     <div
-      style={{ position: "relative", display: "flex", alignItems: "center", gap: 10 }}
+      style={{ position: "relative", display: "flex", alignItems: "center", gap: 8 }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >

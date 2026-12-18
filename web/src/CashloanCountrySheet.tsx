@@ -5,56 +5,21 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { InvestedGate, useCanViewInvested } from "./ClaimLogin";
 import { Button } from "./shims/cursor-canvas";
-import { cashloanMacroScoreDetail, scoreCashloanMacro } from "./data/cashloanMacroScore";
-import {
-  buildCashLoanMacroGroups,
-  getCountryMacro,
-  type CashLoanMacroMetric,
-} from "./data/countryMacro";
+import { cashloanMacroScoreDetail, type MacroScoreGroup } from "./data/cashloanMacroScore";
 import { COUNTRY_IMF_WB } from "./data/countryImfWb";
 import { AbsMaturitySection } from "./AbsMaturitySection";
-import { cashloanInfraRows, type InfraRegRow, type InfraScoreBar } from "./data/cashloanInfraReg";
 import { getCountryLanguage } from "./data/countryLanguage";
 import { COUNTRY_ZOOM_BY_CODE, summarizeNbfcForCountry } from "./data/countryZoomDetails";
 import { COUNTRY_LABEL_ZH } from "./data/nbfcCountryStats";
 import { INVESTED_BY_CODE } from "./data/producerHoldings";
-import { getSourceCitation, parseCiteNos } from "./data/sourceCitations";
 import { FigureText, MapKV, MapSection, rewriteZhUnits, useMapChrome } from "./HeatMapChrome";
-import { CreditDebtCharts, FxCaCharts, IncomeSectorCharts, StressPricingCharts } from "./MacroFactorCharts";
-import { VitalPyramid } from "./VitalPyramid";
 import { PartnerHoldingsSection } from "./PartnerHoldingsSection";
 import { countryLabel, countryLanguageLine, useLocale } from "./locale";
-
-function stripCites(value: string): string {
-  return value.replace(/〔\d+〕|\[S\d+\]/g, "").replace(/[ \t]{2,}/g, " ").trim();
-}
-
-/** 正文里已经写了的日期不再在行尾重复。 */
-function metricText(m: CashLoanMacroMetric): string {
-  const text = stripCites(m.value);
-  if (!m.asOf) return text;
-  const date = m.asOf.match(/(?:19|20)\d{2}(?:[-–/.]\d{1,2})?/)?.[0];
-  if ((date && text.includes(date)) || text.includes(m.asOf)) return text;
-  return `${text} · ${m.asOf}`;
-}
 
 function dateAlreadyIn(texts: string[], asOf: string): boolean {
   const date = asOf.match(/(?:19|20)\d{2}(?:[-–/.]\d{1,2})?/)?.[0];
   const blob = texts.filter(Boolean).join(" ");
   return Boolean((date && blob.includes(date)) || blob.includes(asOf));
-}
-
-function metricLinks(m: CashLoanMacroMetric): string[] {
-  const nos = m.citeNos?.length ? m.citeNos : parseCiteNos(m.value);
-  const seen = new Set<string>();
-  const hrefs: string[] = [];
-  for (const no of nos) {
-    const href = getSourceCitation(no)?.url;
-    if (!href || seen.has(href)) continue;
-    seen.add(href);
-    hrefs.push(href);
-  }
-  return hrefs;
 }
 
 function MetricTiles({
@@ -103,130 +68,94 @@ function MetricTiles({
   );
 }
 
-function scoreText(n: number): string {
-  const rounded = Math.round(n * 100) / 100;
-  if (Number.isInteger(rounded)) return String(rounded);
-  const text = rounded.toFixed(2);
-  return text.endsWith("0") ? text.slice(0, -1) : text;
+function formatScore(n: number | null): string {
+  if (n == null) return "—";
+  const rounded = Math.round(n * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }
 
-function ScoreBars({ bars }: { bars: InfraScoreBar[] }) {
-  const { c, theme } = useMapChrome();
-  const { t } = useLocale();
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      {bars.map((bar) => {
-        const width = bar.max > 0 ? Math.max(0, Math.min(100, (bar.value / bar.max) * 100)) : 0;
-        return (
-          <div
-            key={`${bar.depth ?? 0}-${bar.label}`}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "8.5em 1fr 5.4em",
-              gap: 8,
-              alignItems: "center",
-              paddingLeft: bar.depth ? 16 : 0,
-            }}
-          >
-            <span style={{ fontSize: 13, color: c.textTertiary, lineHeight: 1.3 }}>{t(bar.label)}</span>
-            <div style={{ height: 8, background: theme.fill.quaternary }}>
-              <div style={{ width: `${width}%`, height: "100%", background: c.accent }} />
-            </div>
-            <span style={{ fontSize: 13, color: c.text, fontVariantNumeric: "tabular-nums", textAlign: "right" }}>
-              {scoreText(bar.value)}/{scoreText(bar.max)}
-            </span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function InfraRows({ rows }: { rows: InfraRegRow[] }) {
+function ScoreBlock({ code, blockId }: { code: string; blockId: MacroScoreGroup["id"] }) {
   const { c } = useMapChrome();
   const { t } = useLocale();
-  const facts = rows.filter((row) => !row.bars?.length);
-  const charts = rows.filter((row) => row.bars?.length);
+  const group = cashloanMacroScoreDetail(code)?.groups.find((item) => item.id === blockId);
+  if (!group) return null;
   return (
-    <>
-      <MetricTiles
-        items={facts.map((row) => ({
-          key: row.label,
-          label: row.label,
-          value: row.value,
-          links: row.links,
-        }))}
-      />
-      {charts.length ? (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: 16,
-            marginTop: 16,
-            alignItems: "start",
-          }}
-        >
-          {charts.map((row) => {
-            const hrefs = [...new Set(row.links.filter(Boolean))];
-            return (
-              <div
-                key={row.label}
-                style={{
-                  minWidth: 0,
-                  padding: "10px 12px 8px",
-                  border: `1px solid ${c.panelBorder}`,
-                  borderRadius: 6,
-                  background: c.panelBg,
-                }}
-              >
-                <div style={{ fontSize: 16, fontWeight: 650, color: c.text, marginBottom: 10 }}>{t(row.label)}</div>
-                <ScoreBars bars={row.bars!} />
-                <div style={{ marginTop: 10, fontSize: 13, fontWeight: 400, color: c.textSecondary, lineHeight: 1.5 }}>
-                  <FigureText text={row.value} />
-                </div>
-                {hrefs.length ? (
-                  <div style={{ marginTop: 6 }}>
-                    {hrefs.map((href) => (
-                      <a
-                        key={href}
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{ display: "block", fontSize: 12, color: c.link, wordBreak: "break-all" }}
-                      >
-                        {href}
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
+    <MapSection title={t(group.label)} large>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline", marginBottom: 4 }}>
+        <div style={{ fontSize: 14, color: c.textSecondary }}>
+          {t("块权重")} {group.weight}%
+          {group.coverage != null ? ` · ${t("覆盖")} ${Math.round(group.coverage)}%` : ` · ${t("覆盖")} —`}
         </div>
-      ) : null}
-    </>
+        <div style={{ fontSize: 28, fontWeight: 650, color: c.text, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
+          {formatScore(group.score)}
+        </div>
+      </div>
+      <div style={{ containerType: "inline-size", marginTop: 14 }}>
+      <div
+        className="c-score-items"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+          gap: 12,
+          alignItems: "stretch",
+        }}
+      >
+        {group.items.map((item) => {
+          const width = item.score == null ? 0 : Math.max(0, Math.min(100, item.score));
+          return (
+            <div
+              key={item.id}
+              style={{
+                minWidth: 0,
+                padding: "12px 12px 10px",
+                border: `1px solid ${c.panelBorder}`,
+                borderRadius: 6,
+                background: c.panelBg,
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline" }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 15, fontWeight: 650, color: c.text, lineHeight: 1.35 }}>{t(item.label)}</div>
+                  <div style={{ marginTop: 2, fontSize: 12, color: c.textTertiary }}>
+                    {t("项权重")} {item.weight}
+                  </div>
+                </div>
+                <div style={{ fontSize: 20, fontWeight: 650, color: c.text, fontVariantNumeric: "tabular-nums" }}>
+                  {formatScore(item.score)}
+                </div>
+              </div>
+              <div style={{ marginTop: 8, height: 3, background: c.fillSoft }}>
+                <div style={{ width: `${width}%`, height: "100%", background: item.score == null ? "transparent" : c.text }} />
+              </div>
+              <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.5, color: c.text, wordBreak: "break-word" }}>
+                {item.raw || t("无读数")}
+              </div>
+              {item.source ? (
+                <div style={{ marginTop: 4, fontSize: 12, lineHeight: 1.45, color: c.textTertiary, wordBreak: "break-word" }}>
+                  {item.source}
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+      <style>{`
+        @container (max-width: 520px) {
+          .c-score-items { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+      </div>
+    </MapSection>
   );
-}
-
-function metricTiles(metrics: CashLoanMacroMetric[]) {
-  return metrics.map((m) => ({
-    key: m.label,
-    label: m.label,
-    value: metricText(m),
-    links: metricLinks(m),
-  }));
 }
 
 const SHEET_SECTIONS = [
   "basic",
   "imf",
   "market",
-  "economy",
-  "people",
-  "credit",
-  "fx",
-  "infra",
+  "score-core",
+  "score-market",
+  "score-access",
   "abs",
   "holdings",
 ] as const;
@@ -238,31 +167,14 @@ const COMPARE_OPTIONS = Object.entries(COUNTRY_LABEL_ZH)
   .sort((a, b) => Number(b.invested) - Number(a.invested) || a.name.localeCompare(b.name, "zh"));
 
 function sheetModel(code: string) {
-  const snap = getCountryMacro(code);
-  const groups = snap ? buildCashLoanMacroGroups(snap) : [];
-  const byId = new Map(groups.map((g) => [g.id, g]));
-  const pick = (id: string, labels: string[]) =>
-    (byId.get(id)?.metrics ?? []).filter((m) => labels.includes(m.label));
   const invested = INVESTED_BY_CODE[code];
   return {
     code,
-    snap,
     lang: getCountryLanguage(code),
     zoom: COUNTRY_ZOOM_BY_CODE[code],
     nbfc: summarizeNbfcForCountry(code),
     invested,
-    infra: cashloanInfraRows(code),
     imf: COUNTRY_IMF_WB.byCode[code],
-    countryLabel: COUNTRY_LABEL_ZH[code] ?? invested?.country_zh ?? code,
-    economy: [
-      ...pick("stress", ["GDP同比", "通胀"]),
-      ...pick("borrower", ["人均收入", "人均GDP", "三产结构", "消费者信心"]),
-      ...pick("fx_cross", ["政策利率"]),
-      ...pick("credit_heat", ["政府债务/GDP"]),
-    ],
-    people: pick("borrower", ["总人口", "年龄结构", "失业率", "就业/人口", "就业备注"]),
-    credit: pick("credit_heat", ["居民杠杆率", "消费/私营信贷"]),
-    fx: pick("fx_cross", ["外汇储备", "经常账户", "年内汇率波动", "汇率水平"]),
   };
 }
 
@@ -340,69 +252,9 @@ function CountrySheetBlock({ code, section }: { code: string; section: SheetSect
       </MapSection>
     );
   }
-  if (section === "economy") {
-    return (
-      <MapSection title={t("经济基本面")} large>
-        <MetricTiles items={metricTiles(m.economy)} />
-        {m.snap ? (
-          <div style={{ marginTop: 16 }}>
-            <IncomeSectorCharts snap={m.snap} countryLabel={countryLabel(code, lang)} countryCode={m.code} />
-            <div style={{ marginTop: 16 }}>
-              <StressPricingCharts countryCode={m.code} countryLabel={countryLabel(code, lang)} hideGasoline />
-            </div>
-          </div>
-        ) : null}
-      </MapSection>
-    );
-  }
-  if (section === "people") {
-    return (
-      <MapSection title={t("人口与就业")} large>
-        <MetricTiles items={metricTiles(m.people)} />
-        <div style={{ marginTop: 16 }}>
-          <VitalPyramid country={m.code} countryLabel={countryLabel(code, lang)} />
-        </div>
-      </MapSection>
-    );
-  }
-  if (section === "credit") {
-    return (
-      <MapSection title={t("居民信贷")} large>
-        <MetricTiles items={metricTiles(m.credit)} />
-        {m.snap ? (
-          <div style={{ marginTop: 16 }}>
-            <CreditDebtCharts snap={m.snap} countryLabel={countryLabel(code, lang)} />
-          </div>
-        ) : null}
-      </MapSection>
-    );
-  }
-  if (section === "fx") {
-    return (
-      <MapSection title={t("外汇与跨境资本")} large>
-        <MetricTiles items={metricTiles(m.fx)} />
-        {m.snap ? (
-          <div style={{ marginTop: 16 }}>
-            <FxCaCharts snap={m.snap} countryLabel={countryLabel(code, lang)} countryCode={m.code} />
-          </div>
-        ) : null}
-      </MapSection>
-    );
-  }
-  if (section === "infra") {
-    return (
-      <MapSection title={t("基础设施与监管")} large>
-        {m.infra ? (
-          <InfraRows rows={m.infra} />
-        ) : (
-          <MapKV
-            k={t("读数")}
-            v={t("本地信源未收录该国的征信覆盖率、智能机与移动互联网、司法执行、利率上限/牌照/外资、催收与数据法。")}
-            large
-          />
-        )}
-      </MapSection>
-    );
+  if (section === "score-core" || section === "score-market" || section === "score-access") {
+    const blockId = section === "score-core" ? "core" : section === "score-market" ? "market" : "access";
+    return <ScoreBlock code={code} blockId={blockId} />;
   }
   if (section === "abs") {
     return (
@@ -447,14 +299,23 @@ export function MacroScoreRadar({ code, size = 128 }: { code: string; size?: num
   const caption = detail.groups
     .map((group) => `${t(group.label)}${group.score == null ? t("无读数") : Math.round(group.score)}`)
     .join("，");
+  const pad = { top: 16, right: 36, bottom: 14, left: 12 };
   return (
+    <div
+      style={{
+        position: "relative",
+        flexShrink: 0,
+        width: size + pad.left + pad.right,
+        height: size + pad.top + pad.bottom,
+      }}
+    >
     <svg
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
       role="img"
       aria-label={`维度 ${caption}`}
-      style={{ flexShrink: 0, overflow: "visible" }}
+      style={{ position: "absolute", left: pad.left, top: pad.top, overflow: "visible" }}
     >
       {[1, 0.85, 0.55].map((ratio) => (
         <polygon key={ratio} points={ring(ratio)} fill="none" stroke={c.panelBorder} strokeWidth={1} />
@@ -492,6 +353,7 @@ export function MacroScoreRadar({ code, size = 128 }: { code: string; size?: num
         );
       })}
     </svg>
+    </div>
   );
 }
 
@@ -525,15 +387,6 @@ export function MacroScoreBreakdown({
           <span style={{ fontWeight: 700, color: c.text, fontVariantNumeric: "tabular-nums" }}>
             {group.score == null ? "—" : Math.round(group.score)}
           </span>
-          {group.items.map((item, index) => (
-            <span key={item.label}>
-              {index === 0 ? " " : " · "}
-              {t(item.label)}{" "}
-              <span style={{ fontWeight: 700, color: c.text, fontVariantNumeric: "tabular-nums" }}>
-                {item.score == null ? "—" : item.score}
-              </span>
-            </span>
-          ))}
         </div>
       ))}
     </div>
@@ -544,15 +397,17 @@ function ColumnHead({ code }: { code: string }) {
   const { c } = useMapChrome();
   const { lang, t } = useLocale();
   const name = countryLabel(code, lang);
-  const score = scoreCashloanMacro(code);
+  const detail = cashloanMacroScoreDetail(code);
+  const score = detail?.total ?? null;
   return (
     <div style={{ minWidth: 0, padding: "2px 8px 14px" }}>
       <div style={{ fontSize: 22, fontWeight: 650, color: c.text }}>{name} · {code}</div>
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
         <MacroScoreRadar code={code} size={112} />
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 14, color: c.textTertiary }}>
+          <div style={{ fontSize: 14, color: c.textTertiary, whiteSpace: "nowrap" }}>
             {t("国家综合打分")} {score == null ? "—" : Math.round(score)}
+            {detail?.coverage != null ? ` · ${t("覆盖")} ${Math.round(detail.coverage)}%` : ""}
           </div>
           <MacroScoreBreakdown code={code} align="start" />
         </div>

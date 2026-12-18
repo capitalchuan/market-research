@@ -214,18 +214,44 @@ const EN: Record<string, string> = {
   国际: "International",
   "已投五国的证券化专法。发行金额、买方占比和利差不是条例，不在此列。":
     "Securitization statutes for the five invested countries. Issue size, buyer share, and spreads are not in the statute and are not listed here.",
-  "四组等权：汇兑、客群、信贷过热、景气。某组没有读数就剔除，其余组重新分配权重。":
-    "Four groups, equal weight: FX, borrowers, credit heat, and the cycle. A group with no reading is dropped and the rest are reweighted.",
-  "每项三档：偏高压 25、留意 55、偏稳 85。组内取平均，再按权重合计成 0–100。":
-    "Each item is high pressure 25, watch 55, or steady 85. Average within the group, then weight to 0–100.",
-  "汇兑：汇率波动 ≥12% 高压、≥6% 留意；经常账户/GDP ≤−5% 高压、<0 留意。":
-    "FX: volatility ≥12% is high pressure and ≥6% is watch. Current account/GDP ≤−5% is high pressure and <0 is watch.",
-  "客群：失业率 ≥8% 高压；人均 GDP <2000 美元高压、≥12000 美元留意。":
-    "Borrowers: unemployment ≥8% is high pressure. GDP per capita <USD 2,000 is high pressure and ≥USD 12,000 is watch.",
-  "信贷过热：居民杠杆 ≥55% 高压、≥45% 留意。":
-    "Credit heat: household leverage ≥55% is high pressure and ≥45% is watch.",
-  "景气：GDP 同比 <1% 留意；通胀 ≥12% 或为负高压、≥6% 留意；政策利率 ≥10% 高压。":
-    "Cycle: GDP growth <1% is watch. Inflation ≥12% or negative is high pressure and ≥6% is watch. Policy rate ≥10% is high pressure.",
+  宏观环境: "Macro conditions",
+  市场规模: "Market size",
+  准入: "Market access",
+  块权重: "Block weight",
+  项权重: "Item weight",
+  三年实际GDP增速: "Three-year real GDP growth",
+  年度CPI: "Annual CPI",
+  主权评级孰低: "Lowest sovereign rating",
+  互联网用户占比: "Internet users",
+  "4G人口覆盖": "4G population coverage",
+  数字支付使用分位: "Digital-payment percentile",
+  "私人信贷/GDP分位": "Private credit / GDP percentile",
+  私人信贷三年CAGR分位: "Private-credit three-year CAGR percentile",
+  正式账户覆盖: "Formal account ownership",
+  人均名义GDP: "Nominal GDP per capita",
+  最大有序贬值: "Largest orderly depreciation",
+  汇率年化波动: "Annualized FX volatility",
+  外储覆盖进口月数: "Reserves in months of imports",
+  "经常账户/GDP": "Current account / GDP",
+  WGI法治: "WGI rule of law",
+  "18–59岁人口": "Population aged 18–59",
+  成年人手机拥有率: "Adult mobile-phone ownership",
+  正式借款使用率: "Formal borrowing",
+  银行网点密度: "Bank-branch density",
+  城镇化率: "Urbanization",
+  实际贷款利率: "Real lending rate",
+  存贷利差: "Lending-deposit spread",
+  牌照与外资准入: "License and foreign entry",
+  利率与费用空间: "Rate and fee room",
+  汇出与税务: "Repatriation and tax",
+  "现金贷 C 卡按规则 V7.7.4：宏观环境 40%、市场规模 20%、准入 40%。没有读数的块或子项不进分子和分母，不补 0。":
+    "Cash-loan C score, rule V7.7.4: macro conditions 40%, market size 20%, market access 40%. A block or item with no reading is left out of both the numerator and the denominator. It is not filled with 0.",
+  "宏观环境 18 项、市场规模 7 项。分位项用规则连接器里的非汇总经济体做同行。":
+    "Eighteen macro items and seven market-size items. Percentiles use the non-aggregate economies in the rule connector.",
+  "准入先用已打开且三项齐全的官方原数，否则用 E。E 只计 2026-12-18 该国 Google Play 金融免费榜里筛过的现金贷应用个数，以及这些应用的全球安装档下限。封面数字和 iPhone 个数不进入 E。榜上没有留下应用的国家不把准入写成 0。":
+    "Market access uses a complete official reading when all three facts are open. Otherwise it uses E. E counts only the cash-loan apps left on that country's Google Play finance free chart on 2026-12-18, plus those apps' global install floors. Cover figures and iPhone counts are not in E. A chart that keeps no lending app is not scored as 0.",
+  "主权评级、数字支付使用率，以及没取到的 IMF 政府债务，都按缺失处理。政策利率用规则观察日 2026-12-17 的连接器快照。":
+    "Sovereign ratings, digital-payment use, and IMF government debt stay missing when the source was not retrieved. Policy rates use the connector snapshot for the rule date 2026-12-17.",
   汉语区: "Chinese-speaking",
   "汉语/英语区": "Chinese / English",
   "汉语/葡语区": "Chinese / Portuguese",
