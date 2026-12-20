@@ -303,6 +303,14 @@ function formatCatalogCoverage(n: number | null): string {
   return `${Math.round(n)}%`;
 }
 
+/** 规则表缺失处理：覆盖 ≥80 绿，60–79.99 黄，<60 红。缺项不着色。 */
+function coverageBandColor(coverage: number | null, fallback: string): string {
+  if (coverage == null) return fallback;
+  if (coverage >= 80) return "#1B7A3A";
+  if (coverage >= 60) return "#A67C00";
+  return "#C0342B";
+}
+
 function CountryScoreCatalog({
   rows,
   selectedCode,
@@ -377,19 +385,25 @@ function CountryScoreCatalog({
                 {index + 1} · {row.name}
                 <span style={{ marginLeft: 6, fontWeight: 400, color: c.textTertiary }}>{row.code}</span>
               </div>
-              <div style={{ fontVariantNumeric: "tabular-nums", fontWeight: 650 }}>
+              <div style={{ fontVariantNumeric: "tabular-nums", fontWeight: 650, color: coverageBandColor(detail?.coverage ?? null, c.text) }}>
                 {row.score == null ? "—" : Math.round(row.score)}
-                <span style={{ marginLeft: 8, fontWeight: 400, color: c.textTertiary }}>
+                <span style={{ marginLeft: 8, fontWeight: 400 }}>
                   {t("覆盖")} {formatCatalogCoverage(detail?.coverage ?? null)}
                 </span>
               </div>
             </div>
-            <div style={{ marginTop: 6, fontSize: 12, color: c.textSecondary, lineHeight: 1.55 }}>
-              {t("宏观环境")} {formatCatalogScore(core?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(core?.coverage ?? null)}
+            <div style={{ marginTop: 6, fontSize: 12, lineHeight: 1.55 }}>
+              <span style={{ color: coverageBandColor(core?.coverage ?? null, c.textSecondary) }}>
+                {t("宏观环境")} {formatCatalogScore(core?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(core?.coverage ?? null)}
+              </span>
               {" · "}
-              {t("市场规模")} {formatCatalogScore(market?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(market?.coverage ?? null)}
+              <span style={{ color: coverageBandColor(market?.coverage ?? null, c.textSecondary) }}>
+                {t("市场规模")} {formatCatalogScore(market?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(market?.coverage ?? null)}
+              </span>
               {" · "}
-              {t("准入")} {formatCatalogScore(access?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(access?.coverage ?? null)}
+              <span style={{ color: coverageBandColor(access?.coverage ?? null, c.textSecondary) }}>
+                {t("准入")} {formatCatalogScore(access?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(access?.coverage ?? null)}
+              </span>
             </div>
           </button>
         ))}
@@ -438,14 +452,30 @@ function CountryScoreCatalog({
                   {row.name}
                   <span style={{ marginLeft: 6, fontWeight: 400, color: c.textTertiary }}>{row.code}</span>
                 </td>
-                <td style={cell}>{row.score == null ? "—" : Math.round(row.score)}</td>
-                <td style={cell}>{formatCatalogCoverage(detail?.coverage ?? null)}</td>
-                <td style={cell}>{formatCatalogScore(core?.score ?? null)}</td>
-                <td style={cell}>{formatCatalogCoverage(core?.coverage ?? null)}</td>
-                <td style={cell}>{formatCatalogScore(market?.score ?? null)}</td>
-                <td style={cell}>{formatCatalogCoverage(market?.coverage ?? null)}</td>
-                <td style={cell}>{formatCatalogScore(access?.score ?? null)}</td>
-                <td style={cell}>{formatCatalogCoverage(access?.coverage ?? null)}</td>
+                <td style={{ ...cell, color: coverageBandColor(detail?.coverage ?? null, c.text), fontWeight: 650 }}>
+                  {row.score == null ? "—" : Math.round(row.score)}
+                </td>
+                <td style={{ ...cell, color: coverageBandColor(detail?.coverage ?? null, c.text) }}>
+                  {formatCatalogCoverage(detail?.coverage ?? null)}
+                </td>
+                <td style={{ ...cell, color: coverageBandColor(core?.coverage ?? null, c.text) }}>
+                  {formatCatalogScore(core?.score ?? null)}
+                </td>
+                <td style={{ ...cell, color: coverageBandColor(core?.coverage ?? null, c.text) }}>
+                  {formatCatalogCoverage(core?.coverage ?? null)}
+                </td>
+                <td style={{ ...cell, color: coverageBandColor(market?.coverage ?? null, c.text) }}>
+                  {formatCatalogScore(market?.score ?? null)}
+                </td>
+                <td style={{ ...cell, color: coverageBandColor(market?.coverage ?? null, c.text) }}>
+                  {formatCatalogCoverage(market?.coverage ?? null)}
+                </td>
+                <td style={{ ...cell, color: coverageBandColor(access?.coverage ?? null, c.text) }}>
+                  {formatCatalogScore(access?.score ?? null)}
+                </td>
+                <td style={{ ...cell, color: coverageBandColor(access?.coverage ?? null, c.text) }}>
+                  {formatCatalogCoverage(access?.coverage ?? null)}
+                </td>
               </tr>
             );
           })}
@@ -499,7 +529,7 @@ function SizeStep({
       ) : null}
       {view === "catalog" ? (
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 10 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 6 }}>
             <p style={{ margin: 0, fontSize: 13, color: theme.text.tertiary }}>
               {t("按综合分从高到低。缺项显示 —，不写成 0。")}
             </p>
@@ -521,6 +551,9 @@ function SizeStep({
               {t("地图展示")}
             </button>
           </div>
+          <p style={{ margin: "0 0 10px", fontSize: 12, color: theme.text.tertiary, lineHeight: 1.5 }}>
+            {t("颜色按覆盖率：≥80 绿色，60–79.99 黄色，低于 60 红色。缺项不着色。")}
+          </p>
           <CountryScoreCatalog rows={rows} selectedCode={selected?.code ?? null} onSelect={onSelect} />
         </div>
       ) : null}
