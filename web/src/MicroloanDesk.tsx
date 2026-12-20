@@ -1,5 +1,5 @@
 /**
- * 个人现金贷主入口：国家总览 → 标的总览 → 股东总览 → 已投平台。
+ * 个人现金贷主入口：国家总览 → 标的总览 → 玩家总览 → 已投平台。
  * 标的总览按国家打开现金贷台账里的运营商和应用，不再单列生态。
  * 首页公开总量、已投国家和打分。底层平台名称仍要登录。登录与原先邮箱密码同一套。
  */
@@ -11,7 +11,7 @@ import { countryLabel, translate, useLocale, type Lang } from "./locale";
 import { en } from "./enSurface";
 import { CashloanLedgerView, type LedgerJump } from "./CashloanLedger";
 import { ShareholderOverview } from "./ShareholderOverview";
-import { scoreCashloanMacro } from "./data/cashloanMacroScore";
+import { cashloanMacroScoreDetail, scoreCashloanMacro } from "./data/cashloanMacroScore";
 import { COUNTRY_MACRO } from "./data/countryMacro";
 import { COUNTRY_LABEL_ZH, NBFC_STATS } from "./data/nbfcCountryStats";
 import {
@@ -23,7 +23,7 @@ import {
 } from "./data/producerHoldings";
 import { summarizeNbfcForCountry } from "./data/countryZoomDetails";
 import { FullMarketChoropleth } from "./FullMarketChoropleth";
-import { ScreenSegChip, ScreenSegTrack } from "./HeatMapChrome";
+import { ScreenSegChip, ScreenSegTrack, useMapChrome, useMapViewport } from "./HeatMapChrome";
 import { Button, Row, Stack, Text, useCanvasState, useHostTheme } from "./shims/cursor-canvas";
 
 type Step = "size" | "screen" | "holders" | "book";
@@ -181,7 +181,7 @@ function MicroloanDeskBody() {
             }}
           />
           <ScreenSegChip
-            label={t("股东总览")}
+            label={t("玩家总览")}
             active={step === "holders"}
             onClick={() => {
               setLedgerJump(null);
@@ -236,6 +236,7 @@ function MicroloanDeskBody() {
 
       {step === "size" ? (
         <SizeStep
+          rows={rows}
           noUsd={noUsd}
           selected={selected}
           macroCode={macroCode}
@@ -291,7 +292,171 @@ function MicroloanDeskBody() {
   );
 }
 
+function formatCatalogScore(n: number | null): string {
+  if (n == null) return "—";
+  const rounded = Math.round(n * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+function formatCatalogCoverage(n: number | null): string {
+  if (n == null) return "—";
+  return `${Math.round(n)}%`;
+}
+
+function CountryScoreCatalog({
+  rows,
+  selectedCode,
+  onSelect,
+}: {
+  rows: CountryRow[];
+  selectedCode: string | null;
+  onSelect: (code: string) => void;
+}) {
+  const { c } = useMapChrome();
+  const { narrow } = useMapViewport();
+  const { lang, t } = useLocale();
+  const ranked = useMemo(() => {
+    return [...rows].sort((a, b) => {
+      const as = a.score ?? -1;
+      const bs = b.score ?? -1;
+      if (bs !== as) return bs - as;
+      return a.name.localeCompare(b.name, lang === "en" ? "en" : "zh");
+    });
+  }, [rows, lang]);
+
+  const head: CSSProperties = {
+    padding: "8px 10px",
+    textAlign: "left",
+    fontSize: 12,
+    fontWeight: 600,
+    color: c.textTertiary,
+    borderBottom: `1px solid ${c.panelBorder}`,
+    whiteSpace: "nowrap",
+  };
+  const cell: CSSProperties = {
+    padding: "9px 10px",
+    fontSize: 13,
+    color: c.text,
+    borderBottom: `1px solid ${c.panelBorder}`,
+    fontVariantNumeric: "tabular-nums",
+    verticalAlign: "top",
+  };
+
+  const catalogRows = ranked.map((row, index) => {
+    const detail = cashloanMacroScoreDetail(row.code);
+    const core = detail?.groups.find((group) => group.id === "core");
+    const market = detail?.groups.find((group) => group.id === "market");
+    const access = detail?.groups.find((group) => group.id === "access");
+    return { row, index, detail, core, market, access, active: selectedCode === row.code };
+  });
+
+  if (narrow) {
+    return (
+      <div style={{ width: "100%" }}>
+        {catalogRows.map(({ row, index, detail, core, market, access, active }) => (
+          <button
+            key={row.code}
+            type="button"
+            onClick={() => onSelect(row.code)}
+            style={{
+              display: "block",
+              width: "100%",
+              margin: 0,
+              padding: "12px 0",
+              border: "none",
+              borderBottom: `1px solid ${c.panelBorder}`,
+              background: active ? c.fillSoft : "transparent",
+              color: c.text,
+              textAlign: "left",
+              cursor: "pointer",
+              font: "inherit",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
+              <div style={{ fontWeight: 650 }}>
+                {index + 1} · {row.name}
+                <span style={{ marginLeft: 6, fontWeight: 400, color: c.textTertiary }}>{row.code}</span>
+              </div>
+              <div style={{ fontVariantNumeric: "tabular-nums", fontWeight: 650 }}>
+                {row.score == null ? "—" : Math.round(row.score)}
+                <span style={{ marginLeft: 8, fontWeight: 400, color: c.textTertiary }}>
+                  {t("覆盖")} {formatCatalogCoverage(detail?.coverage ?? null)}
+                </span>
+              </div>
+            </div>
+            <div style={{ marginTop: 6, fontSize: 12, color: c.textSecondary, lineHeight: 1.55 }}>
+              {t("宏观环境")} {formatCatalogScore(core?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(core?.coverage ?? null)}
+              {" · "}
+              {t("市场规模")} {formatCatalogScore(market?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(market?.coverage ?? null)}
+              {" · "}
+              {t("准入")} {formatCatalogScore(access?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(access?.coverage ?? null)}
+            </div>
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ width: "100%", overflowX: "auto" }}>
+      <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 860 }}>
+        <thead>
+          <tr>
+            <th style={head}>{t("名次")}</th>
+            <th style={head}>{t("国家")}</th>
+            <th style={head}>{t("总分")}</th>
+            <th style={head}>{t("覆盖")}</th>
+            <th style={head}>{t("宏观环境")}</th>
+            <th style={head}>{t("覆盖")}</th>
+            <th style={head}>{t("市场规模")}</th>
+            <th style={head}>{t("覆盖")}</th>
+            <th style={head}>{t("准入")}</th>
+            <th style={head}>{t("覆盖")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {catalogRows.map(({ row, index, detail, core, market, access, active }) => {
+            return (
+              <tr
+                key={row.code}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelect(row.code)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onSelect(row.code);
+                  }
+                }}
+                style={{
+                  cursor: "pointer",
+                  background: active ? c.fillSoft : "transparent",
+                }}
+              >
+                <td style={cell}>{index + 1}</td>
+                <td style={{ ...cell, fontWeight: 600 }}>
+                  {row.name}
+                  <span style={{ marginLeft: 6, fontWeight: 400, color: c.textTertiary }}>{row.code}</span>
+                </td>
+                <td style={cell}>{row.score == null ? "—" : Math.round(row.score)}</td>
+                <td style={cell}>{formatCatalogCoverage(detail?.coverage ?? null)}</td>
+                <td style={cell}>{formatCatalogScore(core?.score ?? null)}</td>
+                <td style={cell}>{formatCatalogCoverage(core?.coverage ?? null)}</td>
+                <td style={cell}>{formatCatalogScore(market?.score ?? null)}</td>
+                <td style={cell}>{formatCatalogCoverage(market?.coverage ?? null)}</td>
+                <td style={cell}>{formatCatalogScore(access?.score ?? null)}</td>
+                <td style={cell}>{formatCatalogCoverage(access?.coverage ?? null)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function SizeStep({
+  rows,
   noUsd,
   selected,
   macroCode,
@@ -299,6 +464,7 @@ function SizeStep({
   onSelect,
   onIdentify,
 }: {
+  rows: CountryRow[];
   noUsd: CountryRow[];
   selected: CountryRow | null;
   macroCode: string | null;
@@ -308,6 +474,7 @@ function SizeStep({
 }) {
   const theme = useHostTheme();
   const { lang, t } = useLocale();
+  const [view, setView] = useState<"map" | "catalog">("map");
   const summary = selected ? summarizeNbfcForCountry(selected.code) : null;
   return (
     <Stack gap={10}>
@@ -330,7 +497,64 @@ function SizeStep({
           )}
         </Text>
       ) : null}
-      <div style={{ width: "100%", overflow: "hidden" }}>
+      {view === "catalog" ? (
+        <div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 10 }}>
+            <p style={{ margin: 0, fontSize: 13, color: theme.text.tertiary }}>
+              {t("按综合分从高到低。缺项显示 —，不写成 0。")}
+            </p>
+            <button
+              type="button"
+              onClick={() => setView("map")}
+              style={{
+                margin: 0,
+                padding: 0,
+                border: "none",
+                background: "transparent",
+                color: theme.text.link,
+                cursor: "pointer",
+                font: "inherit",
+                fontSize: 13,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {t("地图展示")}
+            </button>
+          </div>
+          <CountryScoreCatalog rows={rows} selectedCode={selected?.code ?? null} onSelect={onSelect} />
+        </div>
+      ) : null}
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          overflow: "hidden",
+          display: view === "map" || macroCode ? "block" : "none",
+        }}
+      >
+        {view === "map" ? (
+          <button
+            type="button"
+            onClick={() => setView("catalog")}
+            style={{
+              position: "absolute",
+              top: 8,
+              right: 0,
+              zIndex: 3,
+              margin: 0,
+              padding: 0,
+              border: "none",
+              background: "transparent",
+              color: theme.text.link,
+              cursor: "pointer",
+              font: "inherit",
+              fontSize: 13,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {t("目录展示")}
+          </button>
+        ) : null}
         <FullMarketChoropleth
           height={520}
           legendPlacement="bottom"

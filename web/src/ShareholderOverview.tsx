@@ -1,5 +1,5 @@
 /**
- * 股东总览：按现金贷首页「股东」一节，把各国应用归到控股方下面。
+ * 玩家总览：按现金贷首页「股东」一节，把各国应用归到控股方下面。
  */
 import { useMemo, useState, type CSSProperties } from "react";
 import { holderMatches, SHAREHOLDERS } from "./data/cashloanShareholders";
@@ -30,8 +30,8 @@ export function ShareholderOverview({
     <div className="cashloan-ledger" style={theme}>
       <div className="country-head">
         <div>
-          <p className="kicker">股东</p>
-          <h2>股东总览</h2>
+          <p className="kicker">玩家</p>
+          <h2>玩家总览</h2>
         </div>
       </div>
       <p className="meta">
