@@ -9,6 +9,7 @@ const EN: Record<string, string> = {
   消费信贷: "Consumer Credit",
   国家总览: "Countries",
   标的总览: "Companies",
+  股东总览: "Shareholders",
   已投平台: "Invested platforms",
   退出: "Sign out",
   清除国家: "Clear country",

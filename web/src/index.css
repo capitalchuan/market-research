@@ -281,6 +281,24 @@ a {
   font-size: 13px;
   font-weight: 400;
 }
+.cashloan-ledger .holder-search {
+  width: min(360px, 100%);
+  box-sizing: border-box;
+  margin: 4px 0 18px;
+  border: 1px solid var(--cl-line);
+  border-radius: 6px;
+  background: var(--cl-paper);
+  color: var(--cl-ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+}
+.cashloan-ledger .holder { margin: 0 0 22px; }
+.cashloan-ledger .holder h3 { font-size: 26px; margin-bottom: 2px; }
+.cashloan-ledger table.holders { min-width: 640px; }
+.cashloan-ledger table.holders td:nth-child(1),
+.cashloan-ledger table.holders td:nth-child(2) { width: 5.5em; white-space: nowrap; }
+.cashloan-ledger table.holders td:nth-child(3) { width: 7em; white-space: nowrap; }
 .cashloan-ledger table.disclose {
   min-width: 1080px;
 }

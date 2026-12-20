@@ -17,12 +17,12 @@ import {
 import { disbursementFigure, englishizeProse, fxLine, moneyFx, presentParts } from "./data/cashloanLedgerFormat";
 import { useMapChrome } from "./HeatMapChrome";
 
-type LedgerRow = {
+export type LedgerRow = {
   cells: Record<string, string>;
   links: Record<string, string>;
 };
 
-type LedgerSection = {
+export type LedgerSection = {
   title: string;
   columns: string[];
   rows: LedgerRow[];
@@ -112,14 +112,17 @@ function looksNumeric(value: string): boolean {
   return /^[\d,.]/.test(value.trim());
 }
 
-export function CashloanLedgerView({ code }: { code: string }) {
+export type LedgerJump = { code: string; entity: string; token: number };
+
+export function CashloanLedgerView({ code, jump }: { code: string; jump?: LedgerJump | null }) {
   const { c } = useMapChrome();
   const country = cashloanLedger(code);
-  const [entity, setEntity] = useState<string | null>(null);
+  const [entity, setEntity] = useState<string | null>(jump && jump.code === code ? jump.entity : null);
 
   useEffect(() => {
-    setEntity(null);
-  }, [code]);
+    if (jump && jump.code === code && jump.entity) setEntity(jump.entity);
+    else setEntity(null);
+  }, [code, jump]);
 
   if (!country) {
     return <p className="cashloan-ledger"><span className="empty">现金贷台账没有这一国。</span></p>;

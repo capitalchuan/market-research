@@ -1,5 +1,5 @@
 /**
- * 个人现金贷主入口：国家总览 → 标的总览 → 已投平台。
+ * 个人现金贷主入口：国家总览 → 标的总览 → 股东总览 → 已投平台。
  * 标的总览按国家打开现金贷台账里的运营商和应用，不再单列生态。
  * 首页公开总量、已投国家和打分。底层平台名称仍要登录。登录与原先邮箱密码同一套。
  */
@@ -9,7 +9,8 @@ import { ClaimLoginHost, InvestedGate, LoginButton, useCanViewInvested } from ".
 import { readCountryCodeFromHash, writeCountryHash } from "./countryPage";
 import { countryLabel, translate, useLocale, type Lang } from "./locale";
 import { en } from "./enSurface";
-import { CashloanLedgerView } from "./CashloanLedger";
+import { CashloanLedgerView, type LedgerJump } from "./CashloanLedger";
+import { ShareholderOverview } from "./ShareholderOverview";
 import { scoreCashloanMacro } from "./data/cashloanMacroScore";
 import { COUNTRY_MACRO } from "./data/countryMacro";
 import { COUNTRY_LABEL_ZH, NBFC_STATS } from "./data/nbfcCountryStats";
@@ -25,7 +26,7 @@ import { FullMarketChoropleth } from "./FullMarketChoropleth";
 import { ScreenSegChip, ScreenSegTrack } from "./HeatMapChrome";
 import { Button, Row, Stack, Text, useCanvasState, useHostTheme } from "./shims/cursor-canvas";
 
-type Step = "size" | "screen" | "book";
+type Step = "size" | "screen" | "holders" | "book";
 
 type CountryRow = {
   code: string;
@@ -78,6 +79,7 @@ function MicroloanDeskBody() {
   const [, setEmail] = useCanvasState("claimEmail1", "");
   const [step, setStep] = useState<Step>("size");
   const [country, setCountry] = useState<string | null>(() => readCountryCodeFromHash());
+  const [ledgerJump, setLedgerJump] = useState<LedgerJump | null>(null);
   const [producerId, setProducerId] = useState<string | null>(null);
   const [macroCode, setMacroCode] = useState<string | null>(() => readCountryCodeFromHash());
 
@@ -162,13 +164,38 @@ function MicroloanDeskBody() {
       <Row gap={12} align="center" wrap>
         <span className="cashloan-title">{t("消费信贷")}</span>
         <ScreenSegTrack>
-          <ScreenSegChip label={t("国家总览")} active={step === "size"} onClick={() => setStep("size")} />
+          <ScreenSegChip
+            label={t("国家总览")}
+            active={step === "size"}
+            onClick={() => {
+              setLedgerJump(null);
+              setStep("size");
+            }}
+          />
           <ScreenSegChip
             label={t("标的总览")}
             active={step === "screen"}
-            onClick={openScreen}
+            onClick={() => {
+              setLedgerJump(null);
+              openScreen();
+            }}
           />
-          <ScreenSegChip label={t("已投平台")} active={step === "book"} onClick={() => setStep("book")} />
+          <ScreenSegChip
+            label={t("股东总览")}
+            active={step === "holders"}
+            onClick={() => {
+              setLedgerJump(null);
+              setStep("holders");
+            }}
+          />
+          <ScreenSegChip
+            label={t("已投平台")}
+            active={step === "book"}
+            onClick={() => {
+              setLedgerJump(null);
+              setStep("book");
+            }}
+          />
         </ScreenSegTrack>
         <ScreenSegTrack>
           <ScreenSegChip label="中文" active={lang === "zh"} onClick={() => setLang("zh")} />
@@ -222,7 +249,31 @@ function MicroloanDeskBody() {
       ) : null}
 
       {step === "screen" ? (
-        <ScreenStep rows={rows} selected={selected} onSelect={setCountry} panel={panel} />
+        <ScreenStep
+          rows={rows}
+          selected={selected}
+          jump={ledgerJump}
+          onSelect={(code) => {
+            setLedgerJump(null);
+            setCountry(code);
+          }}
+          panel={panel}
+        />
+      ) : null}
+
+      {step === "holders" ? (
+        <ShareholderOverview
+          onCountry={(code) => {
+            setLedgerJump(null);
+            setCountry(code);
+            setStep("screen");
+          }}
+          onApp={(code, entity) => {
+            setCountry(code);
+            setLedgerJump({ code, entity, token: Date.now() });
+            setStep("screen");
+          }}
+        />
       ) : null}
 
       {step === "book" ? (
@@ -326,11 +377,13 @@ function SizeStep({
 function ScreenStep({
   rows,
   selected,
+  jump,
   onSelect,
   panel,
 }: {
   rows: CountryRow[];
   selected: CountryRow | null;
+  jump: LedgerJump | null;
   onSelect: (code: string) => void;
   panel: CSSProperties;
 }) {
@@ -484,7 +537,7 @@ function ScreenStep({
         ) : null}
         <div style={{ minWidth: 0, marginTop: 8 }}>
           {selected ? (
-            <CashloanLedgerView code={selected.code} />
+            <CashloanLedgerView code={selected.code} jump={jump} />
           ) : (
             <p style={{ margin: "28px 0 0", fontSize: 14, color: theme.text.tertiary }}>还没有选择国家。用右上角的搜索打开一国。</p>
           )}
