@@ -65,10 +65,10 @@ export function PartnerHoldingsSection({
       <MapKV k="平台数" v={String(invested.producers.length)} dense={dense} large={large} />
       {!guest ? (
       <div style={{ marginTop: dense ? 8 : 10, display: "flex", flexDirection: "column", gap: dense ? 8 : 10 }}>
-        {invested.producers.map((p, i) => (
+        {invested.producers.map((p) => (
           <div key={p.id} style={cardStyle}>
             <div style={{ fontWeight: 600, color: c.accent, marginBottom: 4, fontSize: large ? 20 : undefined }}>
-              {partnerPublicName(guest, p.name, i)}
+              {partnerPublicName(guest, p.name)}
             </div>
             <div style={{ color: c.textTertiary, marginBottom: 6 }}>{p.product_type}</div>
             <MapKV k="基金投资" v={formatUsdCompact(p.investment_usd)} large={large} />
@@ -80,9 +80,9 @@ export function PartnerHoldingsSection({
       </div>
       ) : (
         <div style={{ marginTop: dense ? 8 : 10, display: "flex", flexDirection: "column", gap: 8 }}>
-          {invested.producers.map((p, i) => (
+          {invested.producers.map((p) => (
             <div key={p.id} style={cardStyle}>
-              <div style={{ fontWeight: 600, color: c.accent }}>{partnerPublicName(true, p.name, i)}</div>
+              <div style={{ fontWeight: 600, color: c.accent }}>{partnerPublicName(true, p.name)}</div>
               <div style={{ color: c.textTertiary, marginTop: 4 }}>
                 基金投资 {SENSITIVE_MASK} · 热力在贷 {SENSITIVE_MASK}
               </div>
@@ -94,37 +94,11 @@ export function PartnerHoldingsSection({
   );
 }
 
-/** 宏观详情里的简短已投对照 */
-export function PartnerHoldingsBrief({
-  invested,
-  dense = false,
-}: {
-  invested: InvestedCountry | undefined;
-  dense?: boolean;
-}) {
-  const [session] = useCanvasState("authSession1", "");
-  const guest = !canViewPartnerDetail(session);
-  if (!invested) return null;
-  return (
-    <MapSection title={guest ? "合作机构对照" : "已投对照"} dense={dense}>
-      {guest ? <MapMuted>访客已脱敏（{SENSITIVE_MASK}）</MapMuted> : null}
-      <MapKV k="基金投资" v={guest ? SENSITIVE_MASK : formatUsdCompact(invested.investment_usd)} dense={dense} />
-      <MapKV
-        k="热力在贷"
-        v={guest ? SENSITIVE_MASK : formatUsdCompact(invested.outstanding_usd_for_heat)}
-        dense={dense}
-      />
-      <MapKV k="平台数" v={String(invested.producers.length)} dense={dense} />
-    </MapSection>
-  );
-}
-
 export function useGuestMask(unmasked = false) {
   const [session] = useCanvasState("authSession1", "");
   const guest = unmasked ? false : !canViewPartnerDetail(session);
   return {
     guest,
-    mask: (v: string) => maskIfGuest(guest, v),
     maskUsd: (n: number) => maskIfGuest(guest, formatUsdCompact(n)),
   };
 }

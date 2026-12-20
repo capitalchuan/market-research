@@ -14,17 +14,12 @@ export function canViewPartnerDetail(session: string | null | undefined): boolea
   return !isGuestSession(session);
 }
 
-/** 访客不可见信源目录、〔n〕标注与本卡信源块 */
-export function canViewSourceCite(session: string | null | undefined): boolean {
-  return !isGuestSession(session);
-}
-
 export function maskIfGuest(guest: boolean, value: string): string {
   return guest ? SENSITIVE_MASK : value;
 }
 
 /** 合作机构展示名：访客统一「合作机构 **」 */
-export function partnerPublicName(guest: boolean, realName: string, index = 0): string {
+export function partnerPublicName(guest: boolean, realName: string): string {
   if (!guest) return realName;
   return `合作机构 ${SENSITIVE_MASK}`;
 }

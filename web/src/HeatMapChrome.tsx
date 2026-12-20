@@ -3,39 +3,11 @@
  * 大屏另含指挥台分段控件（ScreenSeg*），强调操作反馈与指标可读性。
  */
 import type { CSSProperties, ReactNode } from "react";
-import { useEffect, useMemo, useState } from "react";
-import { useCanvasState, useHostTheme, Text, Button, Link, Stack, Row, mergeStyle } from "./shims/cursor-canvas";
+import { useEffect, useState } from "react";
+import { useHostTheme, Button, mergeStyle } from "./shims/cursor-canvas";
 import { useLocale } from "./locale";
 import { en } from "./enSurface";
-import {
-  heatStopsAdded,
-  heatStopsRemoved,
-  heatStopsWarm,
-  heatStopsGreen,
-  heatStopsCool,
-  heatStopsChuan,
-  mapChrome,
-  heatColorAdded,
-  heatColorRemoved,
-} from "./heatMapTheme";
-import {
-  displayCreditNote,
-  getCountryMacro,
-  synthesizeCashLoanBrief,
-  buildCashLoanMacroGroups,
-  collectCountryMacroCiteNos,
-} from "./data/countryMacro";
-import { formatCountryLanguageLine, getCountryLanguage } from "./data/countryLanguage";
-import {
-  resolveFxSeries,
-  FX_CHG_PERIODS,
-  type FxChgPeriodId,
-  sliceFxPointsByMonths,
-  fxLocalStrengthChgPct,
-  fxPointsSpanLabel,
-} from "./data/fxHistory";
-import { MapMacroKV, MacroSourcesBlock, CitedText } from "./SourceCite";
-import { citeMark } from "./data/sourceCitations";
+import { heatStopsChuan, heatStopsGreen, mapChrome } from "./heatMapTheme";
 
 /** 宽屏 Natural Earth 画幅；窄屏改矮胖比，避免 SVG height:auto 被压成一条 */
 export const MAP_ASPECT_WIDE = 2.05;
@@ -91,11 +63,6 @@ export function atlasSideRailStyle(panelBorder: string, inset = ATLAS_SIDE_RAIL_
     borderRight: `1px solid ${panelBorder}`,
     boxSizing: "border-box",
   };
-}
-
-/** @deprecated 用 atlasSideRailStyle / AtlasSideRail */
-export function mapSideRailStyle(panelBorder: string): CSSProperties {
-  return atlasSideRailStyle(panelBorder);
 }
 
 export function AtlasSideRail({
@@ -194,58 +161,6 @@ export function ScreenSegChip({
         <span style={{ marginLeft: 6, opacity: 0.55, fontWeight: 500 }}>×</span>
       ) : null}
     </button>
-  );
-}
-
-/** 大屏状态微标：MODE · LIVE */
-export function ScreenStatusPills({
-  items,
-}: {
-  items: { label: string; tone?: "neutral" | "live" | "accent" }[];
-}) {
-  const theme = useHostTheme();
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-      {items.map((it) => {
-        const live = it.tone === "live";
-        const acc = it.tone === "accent";
-        return (
-          <span
-            key={it.label}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              height: 20,
-              padding: "0 8px",
-              borderRadius: 3,
-              border: `1px solid ${theme.stroke.tertiary}`,
-              background: acc ? theme.fill.tertiary : theme.bg.elevated,
-              color: acc ? theme.text.primary : theme.text.tertiary,
-              fontSize: 10,
-              fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              fontVariantNumeric: "tabular-nums",
-            }}
-          >
-            {live ? (
-              <span
-                aria-hidden
-                style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: 999,
-                  background: theme.accent.primary,
-                  flexShrink: 0,
-                }}
-              />
-            ) : null}
-            {it.label}
-          </span>
-        );
-      })}
-    </div>
   );
 }
 
@@ -579,28 +494,6 @@ export function MapDetailShell({
   );
 }
 
-export function MapFloatingBar({ children }: { children: ReactNode }) {
-  const theme = useHostTheme();
-  const c = mapChrome(theme);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        zIndex: 2,
-        left: 12,
-        top: 12,
-        display: "flex",
-        gap: 8,
-        alignItems: "center",
-      }}
-    >
-      {children}
-      {/* spacer for typed children that need chrome colors via context */}
-      <span style={{ display: "none" }} data-map-chrome={c.text} />
-    </div>
-  );
-}
-
 export function MapChip({ children }: { children: ReactNode }) {
   const theme = useHostTheme();
   const c = mapChrome(theme);
@@ -644,7 +537,6 @@ export function MapSvgFrame({
       preserveAspectRatio="xMidYMid meet"
       style={{
         display: "block",
-        background: c.mapBg,
         borderRadius: 0,
         border: "none",
         ...(fill
@@ -712,7 +604,7 @@ export function SteppedLegend({
   high,
 }: {
   label: string;
-  kind: "removed" | "added" | "gray" | "accent" | "warm" | "green" | "cool" | "chuan";
+  kind: "green" | "chuan";
   /** 底部/融入图例时更扁 */
   compact?: boolean;
   /** 色阶左端（低） */
@@ -722,18 +614,7 @@ export function SteppedLegend({
 }) {
   const theme = useHostTheme();
   const c = mapChrome(theme);
-  const stops =
-    kind === "warm"
-      ? heatStopsWarm()
-      : kind === "green"
-        ? heatStopsGreen()
-        : kind === "chuan"
-          ? heatStopsChuan()
-        : kind === "cool"
-          ? heatStopsCool()
-          : kind === "added" || kind === "accent"
-            ? heatStopsAdded(theme)
-            : heatStopsRemoved(theme);
+  const stops = kind === "chuan" ? heatStopsChuan() : heatStopsGreen();
   return (
     <div
       style={{
@@ -857,328 +738,9 @@ export function MapMuted({ children }: { children: ReactNode }) {
   );
 }
 
-export type RankBarItem = {
-  key: string;
-  label: string;
-  value: number;
-  valueLabel: string;
-  /** 次要说明（如双图层下的市场读数） */
-  secondaryLabel?: string;
-};
-
-/**
- * 国别排行横条图：替代密文列表，便于比较相对规模。
- * 条长按线性比例（相对当前列表最大值）；点击行可联动地图。
- */
-export function RankBarList({
-  items,
-  onSelect,
-  compact = false,
-  scaleHint = "条长 ∝ 数值（相对列表最大值）",
-  maxVisible,
-}: {
-  items: RankBarItem[];
-  onSelect?: (key: string) => void;
-  compact?: boolean;
-  scaleHint?: string;
-  /** 仅展示前 N 条，其余以脚注说明 */
-  maxVisible?: number;
-}) {
-  const theme = useHostTheme();
-  const c = mapChrome(theme);
-  if (!items.length) return null;
-  const shown = maxVisible && maxVisible > 0 ? items.slice(0, maxVisible) : items;
-  const max = Math.max(...shown.map((i) => i.value), Number.EPSILON);
-  const barInk = c.ink;
-  const track = c.fillSoft;
-
-  return (
-    <div>
-      <div
-        style={{
-          fontSize: 11,
-          color: c.textTertiary,
-          marginBottom: compact ? 4 : 6,
-          lineHeight: 1.4,
-        }}
-      >
-        {scaleHint}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: compact ? 4 : 6,
-          maxHeight: compact ? 280 : 360,
-          overflow: "auto",
-          paddingRight: 2,
-        }}
-      >
-        {shown.map((item, idx) => {
-          const pct = Math.max(1.5, (item.value / max) * 100);
-          return (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => onSelect?.(item.key)}
-              title={`${item.label} · ${item.valueLabel}`}
-              style={{
-                display: "block",
-                width: "100%",
-                margin: 0,
-                padding: compact ? "2px 0" : "3px 0",
-                border: "none",
-                background: "none",
-                cursor: onSelect ? "pointer" : "default",
-                textAlign: "left",
-                font: "inherit",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                  gap: 8,
-                  fontSize: compact ? 11 : 12,
-                  lineHeight: 1.35,
-                  marginBottom: 2,
-                }}
-              >
-                <span style={{ color: c.link, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  <span style={{ color: c.textTertiary, marginRight: 4 }}>{idx + 1}</span>
-                  {item.label}
-                </span>
-                <span
-                  style={{
-                    color: c.text,
-                    flexShrink: 0,
-                    fontVariantNumeric: "tabular-nums",
-                    fontWeight: 600,
-                  }}
-                >
-                  {item.valueLabel}
-                </span>
-              </div>
-              <div
-                style={{
-                  height: compact ? 5 : 7,
-                  borderRadius: 2,
-                  background: track,
-                  overflow: "hidden",
-                  border: `1px solid ${c.panelBorder}`,
-                }}
-              >
-                <div
-                  style={{
-                    width: `${pct}%`,
-                    height: "100%",
-                    background: barInk,
-                    opacity: 0.72,
-                  }}
-                />
-              </div>
-              {item.secondaryLabel ? (
-                <div
-                  style={{
-                    fontSize: 10,
-                    color: c.removed,
-                    marginTop: 2,
-                    fontVariantNumeric: "tabular-nums",
-                  }}
-                >
-                  {item.secondaryLabel}
-                </div>
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
-      {maxVisible && items.length > shown.length ? (
-        <div style={{ fontSize: 11, color: c.textTertiary, marginTop: 6 }}>
-          另有 {items.length - shown.length} 国未展示；点地图或放大国家查看
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-export function MapExtLink({ href, children }: { href: string; children: ReactNode }) {
-  return <Link href={href}>{children}</Link>;
-}
-
-/** 国别详情：按现金贷决策序分组（与 CRM 宏观卡同逻辑） */
-export function MapCountryMacroBrief({ code, dense = false }: { code: string; dense?: boolean }) {
-  const snap = getCountryMacro(code);
-  const theme = useHostTheme();
-  const c = mapChrome(theme);
-  if (!snap) {
-    return (
-      <MapSection title="宏观因子" dense={dense}>
-        <MapMuted>暂无宏观快照</MapMuted>
-      </MapSection>
-    );
-  }
-  const lang = getCountryLanguage(code);
-  const fx = resolveFxSeries(code, {
-    fxTrend: snap.fxTrend,
-    fxHint: snap.fxHint,
-    fxVolInYear: snap.fxVolInYear,
-  });
-  const [fxPeriod, setFxPeriod] = useCanvasState<FxChgPeriodId>("fxChgPeriod1", "all");
-  const fxPeriodMeta = FX_CHG_PERIODS.find((p) => p.id === fxPeriod) || FX_CHG_PERIODS[FX_CHG_PERIODS.length - 1]!;
-  const fxPts = useMemo(
-    () => (fx?.points?.length ? sliceFxPointsByMonths(fx.points, fxPeriodMeta.months) : []),
-    [fx?.points, fxPeriodMeta.months],
-  );
-  const groups = buildCashLoanMacroGroups(snap);
-  const brief = dense ? "" : synthesizeCashLoanBrief(snap);
-  const note = displayCreditNote(snap);
-  const citeNos = collectCountryMacroCiteNos(snap);
-
-  let spark: ReactNode = null;
-  if (fx && fxPts.length >= 2) {
-    const pts = fxPts;
-    const W = 240;
-    const H = 44;
-    const ys = pts.map((p) => p.v);
-    const lo = Math.min(...ys);
-    const hi = Math.max(...ys);
-    const span = hi - lo || 1;
-    const line = pts
-      .map((p, i) => {
-        const x = (i / Math.max(1, pts.length - 1)) * W;
-        const y = 2 + (1 - (p.v - lo) / span) * (H - 4);
-        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
-      })
-      .join(" ");
-    const strengthChg = fxLocalStrengthChgPct(fx, pts);
-    const flat = Math.abs(strengthChg) < 0.05;
-    const up = strengthChg > 0;
-    const FX_UP = "#E53935";
-    const FX_DOWN = "#1B8F4A";
-    const stroke = flat ? c.accent : up ? FX_UP : FX_DOWN;
-    const arrow = flat ? "–" : up ? "▲" : "▼";
-    const word = flat ? "持平" : up ? "本币升" : "本币贬";
-    const spanHint = fxPointsSpanLabel(pts, fx.synthetic && fxPeriod === "all");
-    const fxCite = fx.synthetic ? "" : citeMark(13);
-    spark = (
-      <div style={{ marginBottom: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, color: c.textTertiary, marginBottom: 4 }}>
-          <span>
-            {en(`汇率走势 · ${fx.pair}${fx.synthetic ? "（示意）" : ""}`)}
-            {fxCite ? <CitedText text={` ${fxCite}`} size="small" dense /> : null}
-          </span>
-          <span
-            style={{
-              color: stroke,
-              fontWeight: 600,
-              display: "inline-flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              lineHeight: 1.25,
-              textAlign: "right",
-            }}
-          >
-            <span style={{ display: "inline-flex", alignItems: "baseline", gap: 3 }}>
-              <span aria-hidden>{arrow}</span>
-              {flat ? "" : up ? "+" : ""}
-              {Math.abs(strengthChg).toFixed(1)}%
-            <span style={{ fontWeight: 400 }}>{en(word)}</span>
-          </span>
-          <span style={{ fontWeight: 500, color: c.textTertiary, fontSize: 10 }}>
-            {en(`${spanHint}累计 · ${fxPeriodMeta.label}`)}
-            </span>
-          </span>
-        </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 6 }}>
-          {FX_CHG_PERIODS.map((p) => {
-            const active = fxPeriod === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setFxPeriod(p.id)}
-                style={{
-                  height: 22,
-                  padding: "0 7px",
-                  borderRadius: 5,
-                  border: `1px solid ${active ? stroke : c.panelBorder}`,
-                  background: active ? "rgba(80,140,180,0.12)" : "transparent",
-                  color: active ? c.text : c.textTertiary,
-                  cursor: "pointer",
-                  font: "inherit",
-                  fontSize: 10,
-                  fontWeight: active ? 600 : 500,
-                }}
-              >
-                {en(p.label)}
-              </button>
-            );
-          })}
-        </div>
-        <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={40} preserveAspectRatio="none" aria-hidden>
-          <path d={line} fill="none" stroke={stroke} strokeWidth={1.4} strokeLinejoin="round" />
-        </svg>
-      </div>
-    );
-  }
-
-  return (
-    <MapSection title="信贷宏观" dense={dense}>
-      {spark}
-      <MapMacroKV k="对照时点" v={snap.asOf || "—"} dense={dense} />
-      {!dense && formatCountryLanguageLine(code) ? (
-        <MapMacroKV k="语言区" v={formatCountryLanguageLine(code)!} dense={dense} />
-      ) : null}
-      {!dense && lang?.productHint ? <MapMacroKV k="产品常用语" v={lang.productHint} dense={dense} /> : null}
-      {brief ? (
-        <div style={{ margin: "8px 0", fontSize: 12, lineHeight: 1.5, color: c.textSecondary }}>
-          <CitedText text={brief} size="small" dense={dense} />
-        </div>
-      ) : null}
-      {groups.map((g) => (
-        <div key={g.id} style={{ marginBottom: dense ? 6 : 10 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: c.textSecondary, marginBottom: 2 }}>
-            {g.step} {g.title}
-          </div>
-          {!dense ? (
-            <div style={{ fontSize: 11, color: c.textTertiary, marginBottom: 4, lineHeight: 1.4 }}>{g.soWhat}</div>
-          ) : null}
-          {g.metrics.map((m) => (
-            <MapMacroKV
-              key={`${g.id}-${m.label}`}
-              k={m.label}
-              v={m.value}
-              asOf={m.asOf}
-              asOfFromSnap={m.asOfFromSnap}
-              dense={dense}
-            />
-          ))}
-        </div>
-      ))}
-      {!dense && note ? <MapMacroKV k="补充" v={note} dense={dense} /> : null}
-      <MacroSourcesBlock citeNos={citeNos} dense={dense} />
-    </MapSection>
-  );
-}
-
 export function useMapChrome() {
   const theme = useHostTheme();
   return { theme, c: mapChrome(theme) };
 }
 
-export function producerCardStyle(theme: ReturnType<typeof useHostTheme>): CSSProperties {
-  const c = mapChrome(theme);
-  return mergeStyle({
-    background: c.addedSoft,
-    border: `1px solid ${c.panelBorder}`,
-    borderRadius: 6,
-    padding: "10px 12px",
-    fontSize: 12,
-    color: c.textSecondary,
-    lineHeight: 1.55,
-  });
-}
-
-export { Stack, Row, Text, Button, Link, useHostTheme, heatColorAdded, heatColorRemoved, mapChrome };
+export { Button };

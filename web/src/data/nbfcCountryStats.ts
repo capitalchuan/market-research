@@ -1,5 +1,4 @@
 import raw from "./nbfc-country-stats.json";
-import nbfcXlsxUrl from "../assets/nbfc-country-stats.xlsx?url";
 
 export type NbfcDataQuality = "official" | "semi-official" | "secondary" | "not_found";
 
@@ -49,23 +48,3 @@ export const COUNTRY_LABEL_ZH: Record<string, string> = {
   ...Object.fromEntries(NBFC_STATS.rows.map((r) => [r.country_code, r.country_name_zh])),
   ...COUNTRY_LABEL_OVERRIDES,
 };
-
-/** 后台脚本生成的 Excel（scripts/generate-nbfc-xlsx.py），经 Vite 打包可下载 */
-export const NBFC_XLSX_HREF = nbfcXlsxUrl;
-
-export const DATA_QUALITY_LABEL: Record<NbfcDataQuality, string> = {
-  official: "官方",
-  "semi-official": "半官方",
-  secondary: "二级",
-  not_found: "待补",
-};
-
-export function downloadNbfcXlsx() {
-  const a = document.createElement("a");
-  a.href = NBFC_XLSX_HREF;
-  a.download = "nbfc-country-stats.xlsx";
-  a.rel = "noopener";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}

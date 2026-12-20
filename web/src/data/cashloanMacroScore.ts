@@ -26,7 +26,6 @@ type CountryScore = {
 };
 
 const data = raw as {
-  asOf: string;
   countries: Record<string, CountryScore>;
 };
 
@@ -104,5 +103,3 @@ export function cashloanMacroScoreDetail(code: string): MacroScoreDetail | null 
 export function scoreCashloanMacro(code: string): number | null {
   return cashloanMacroScoreDetail(code)?.total ?? null;
 }
-
-export const CASHLOAN_SCORE_ASOF = data.asOf;

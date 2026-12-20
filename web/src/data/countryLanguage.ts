@@ -117,34 +117,3 @@ export const COUNTRY_LANGUAGE: Record<string, CountryLanguageInfo> = {
 export function getCountryLanguage(code: string): CountryLanguageInfo | undefined {
   return COUNTRY_LANGUAGE[code];
 }
-
-/** 卡片/地图一行展示：阿语区 · 阿拉伯语（官方） */
-export function formatCountryLanguageLine(code: string): string | undefined {
-  const info = getCountryLanguage(code);
-  if (!info) return undefined;
-  return `${info.zone} · ${info.languages}`;
-}
-
-/** 短标：仅语言区 */
-export function countryLanguageZone(code: string): string | undefined {
-  return getCountryLanguage(code)?.zone;
-}
-
-/** 筛选芯片顺序：多国同区优先，其余按名称 */
-export const LANGUAGE_ZONE_ORDER: string[] = (() => {
-  const counts = new Map<string, number>();
-  for (const info of Object.values(COUNTRY_LANGUAGE)) {
-    counts.set(info.zone, (counts.get(info.zone) ?? 0) + 1);
-  }
-  return [...counts.keys()].sort((a, b) => {
-    const d = (counts.get(b) ?? 0) - (counts.get(a) ?? 0);
-    return d !== 0 ? d : a.localeCompare(b, "zh");
-  });
-})();
-
-/** 某语言区覆盖的 ISO 国码 */
-export function countriesInLanguageZone(zone: string): string[] {
-  return Object.entries(COUNTRY_LANGUAGE)
-    .filter(([, info]) => info.zone === zone)
-    .map(([code]) => code);
-}

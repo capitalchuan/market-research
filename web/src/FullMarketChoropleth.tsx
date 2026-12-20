@@ -1,9 +1,9 @@
 /**
  * 大屏全市场在贷 · 绿色面填（无点阵）
- * 顶栏：合计；IMF/世行筛选在大屏第二行（ScreenImfWbFilterBar）
+ * 顶栏：合计
  * 展业国：深蓝描边 + 圆心数字（已投生产商数）
  */
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
@@ -12,35 +12,24 @@ import { countryPageHref } from "./countryPage";
 import { countryLabel, countryLanguageLine, useLocale } from "./locale";
 import { MACRO_SCORE_HELP, scoreCashloanMacro } from "./data/cashloanMacroScore";
 import { aggregateLendingUsdBn } from "./LendingHeatGlobe";
-import {
-  COUNTRY_ZOOM_BY_CODE,
-  playFinanceChartUrl,
-  summarizeNbfcForCountry,
-} from "./data/countryZoomDetails";
+import { summarizeNbfcForCountry } from "./data/countryZoomDetails";
 import {
   INVESTED_BY_CODE,
   PRODUCER_HOLDINGS,
   formatUsdCompact,
 } from "./data/producerHoldings";
-import {
-  COUNTRY_IMF_WB,
-  passesImfWbFilters,
-} from "./data/countryImfWb";
+import { COUNTRY_IMF_WB } from "./data/countryImfWb";
 import { CashloanCountryCompare, CashloanCountrySheet, CountryCompareButton, MacroScoreBreakdown, MacroScoreRadar } from "./CashloanCountrySheet";
 import {
-  MapSection,
-  MapKV,
   MapDetailShell,
   MapChip,
   MapSvgFrame,
   MapTooltip,
   SteppedLegend,
   MapSideLegend,
-  MapMuted,
   MapMetricBlock,
   useMapChrome,
   Button,
-  MapCountryMacroBrief,
   type MapLegendPlacement,
   useMapViewport,
   mapFrameWidth,
@@ -55,63 +44,11 @@ import {
   heatColorInvestedForest,
   logHeatNorm,
 } from "./heatMapTheme";
-import { useCanvasState, useHostTheme } from "./shims/cursor-canvas";
-import { PartnerHoldingsSection, useGuestMask } from "./PartnerHoldingsSection";
+import { useGuestMask } from "./PartnerHoldingsSection";
 import { SENSITIVE_MASK } from "./authAccess";
 
 type CountryProps = { name?: string };
 
-/** 大屏顶栏第二行：IMF / 世行筛选（与地图共用 canvas state，避免塞进地图导致画幅跳动） */
-export function ScreenImfWbFilterBar() {
-  const theme = useHostTheme();
-  const { t } = useLocale();
-  const [imfFilter, setImfFilter] = useCanvasState<string>("screenImfFilter2", "all");
-  const [wbFilter, setWbFilter] = useCanvasState<string>("screenWbFilter2", "all");
-  const selectStyle: CSSProperties = {
-    fontSize: 12,
-    padding: "5px 8px",
-    borderRadius: 3,
-    border: `1px solid ${theme.stroke.secondary}`,
-    background: theme.bg.editor,
-    color: theme.text.primary,
-    maxWidth: 168,
-    fontVariantNumeric: "tabular-nums",
-  };
-  const labelStyle: CSSProperties = {
-    display: "flex",
-    alignItems: "center",
-    gap: 6,
-    fontSize: 10,
-    fontWeight: 600,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    color: theme.text.tertiary,
-  };
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center" }}>
-      <label style={labelStyle}>
-        IMF
-        <select value={imfFilter} onChange={(e) => setImfFilter(e.target.value)} style={selectStyle}>
-          {COUNTRY_IMF_WB.imfOptions.map((o) => (
-            <option key={o.id} value={o.id}>
-              {t(o.labelZh)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label style={labelStyle}>
-        {t("世行")}
-        <select value={wbFilter} onChange={(e) => setWbFilter(e.target.value)} style={selectStyle}>
-          {COUNTRY_IMF_WB.wbOptions.map((o) => (
-            <option key={o.id} value={o.id}>
-              {t(o.labelZh)}
-            </option>
-          ))}
-        </select>
-      </label>
-    </div>
-  );
-}
 
 const N3_TO_A2: Record<string, string> = {
   "356": "IN",
@@ -224,8 +161,6 @@ type HoverInfo = {
   investedUsd: number;
   investedInvestmentUsd: number;
   investedCount: number;
-  /** 机构叠层（含玩家）该国样本数 */
-  ecoCount: number;
   nbfcCount: string;
   defaultRate: string;
   x: number;
@@ -415,23 +350,13 @@ function DetailPanel({
   code,
   onClose,
   overlay = false,
-  unmasked = false,
-  fillScreen = false,
 }: {
   code: string;
   onClose: () => void;
   overlay?: boolean;
-  unmasked?: boolean;
-  fillScreen?: boolean;
 }) {
-  const { theme } = useMapChrome();
   const { lang } = useLocale();
-  const invested = INVESTED_BY_CODE[code];
-  const zoom = COUNTRY_ZOOM_BY_CODE[code];
-  const nbfc = summarizeNbfcForCountry(code);
-  const imfWb = COUNTRY_IMF_WB.byCode[code];
   const name = countryLabel(code, lang);
-  const chartUrl = zoom?.source_url || playFinanceChartUrl(code);
   const langLine = countryLanguageLine(code, lang);
   const [compareCode, setCompareCode] = useState<string | null>(null);
   useEffect(() => {
@@ -444,64 +369,19 @@ function DetailPanel({
       subtitle={langLine || undefined}
       onClose={onClose}
       overlay={overlay}
-      fillScreen={fillScreen}
-      pageHref={fillScreen ? countryPageHref(code) : undefined}
+      fillScreen
+      pageHref={countryPageHref(code)}
       headerAside={
-        fillScreen ? (
-          <>
-            <MacroScoreMark code={code} />
-            <CountryCompareButton current={code} value={compareCode} onChange={setCompareCode} />
-          </>
-        ) : undefined
+        <>
+          <MacroScoreMark code={code} />
+          <CountryCompareButton current={code} value={compareCode} onChange={setCompareCode} />
+        </>
       }
     >
-      {fillScreen ? (
-        compareCode ? (
-          <CashloanCountryCompare left={code} right={compareCode} />
-        ) : (
-          <CashloanCountrySheet code={code} />
-        )
+      {compareCode ? (
+        <CashloanCountryCompare left={code} right={compareCode} />
       ) : (
-      <>
-      {imfWb ? (
-        <MapSection title="IMF / 世行" dense={overlay}>
-          <MapKV k="IMF" v={imfWb.imfDevTagZh} dense={overlay} />
-          <MapKV k="世行" v={imfWb.wbIncomeZh} dense={overlay} />
-        </MapSection>
-      ) : null}
-      <PartnerHoldingsSection invested={invested} dense={overlay} unmasked={unmasked} />
-      <MapSection title="市场放贷" dense={overlay}>
-        {nbfc ? (
-          <>
-            <MapKV
-              k="放贷总量(USD)"
-              v={
-                nbfc.lendingUsdBn > 0
-                  ? `约 USD ${nbfc.lendingUsdBn >= 10 ? nbfc.lendingUsdBn.toFixed(1) : nbfc.lendingUsdBn.toFixed(2)} bn`
-                  : "—"
-              }
-              dense={overlay}
-            />
-            <MapKV k="机构数量" v={nbfc.nbfcCountDisplay} dense={overlay} />
-          </>
-        ) : (
-          <MapMuted>暂无放贷总量</MapMuted>
-        )}
-      </MapSection>
-      {zoom && !overlay ? (
-        <MapSection title="人口 / Play Finance">
-          <MapKV k="人口（约）" v={`${zoom.population_millions.toLocaleString()} 百万`} />
-          {zoom.available !== false ? (
-            <div style={{ fontSize: 12, marginTop: 4 }}>
-              <a href={chartUrl} target="_blank" rel="noreferrer" style={{ color: theme.text.link }}>
-                Play Finance 免费榜
-              </a>
-            </div>
-          ) : null}
-        </MapSection>
-      ) : null}
-      <MapCountryMacroBrief code={code} dense={overlay} />
-      </>
+        <CashloanCountrySheet code={code} />
       )}
     </MapDetailShell>
   );
@@ -513,10 +393,6 @@ export function FullMarketChoropleth({
   legendPlacement = "bottom",
   showMarket = true,
   showInvested = true,
-  showEco = false,
-  ecoCounts,
-  ecoTotalUnique,
-  ecoLabel,
   mapCorner,
   regionZoomCodes = null,
   onCountrySelect,
@@ -533,11 +409,6 @@ export function FullMarketChoropleth({
   legendPlacement?: MapLegendPlacement;
   showMarket?: boolean;
   showInvested?: boolean;
-  showEco?: boolean;
-  ecoCounts?: Record<string, number>;
-  /** 去重后的机构家数（顶栏用；避免全球枢纽落点按国加总虚高） */
-  ecoTotalUnique?: number;
-  ecoLabel?: string;
   /** 叠在地图框右上角（全屏按钮等） */
   mapCorner?: ReactNode;
   /** 大屏区域缩放：ISO2 列表；空/null 为全球 */
@@ -558,7 +429,7 @@ export function FullMarketChoropleth({
   detailCode?: string | null;
   onDetailClose?: () => void;
 }) {
-  const { theme, c } = useMapChrome();
+  const { c } = useMapChrome();
   const { lang, t } = useLocale();
   const { aspect, focusRightFrac, focusMapMinFrac } = useMapViewport(fill);
   const width = mapFrameWidth(height, aspect);
@@ -568,8 +439,6 @@ export function FullMarketChoropleth({
   const headerFlow = !fill && bottomLegend;
   const { guest, maskUsd } = useGuestMask(unmasked);
 
-  const [imfFilter, setImfFilter] = useCanvasState<string>("screenImfFilter2", "all");
-  const [wbFilter, setWbFilter] = useCanvasState<string>("screenWbFilter2", "all");
   const [focus, setFocus] = useState<string | null>(null);
   const mapTopPad = focus ? 12 : fill || !bottomLegend ? MAP_TOP_CHROME + 4 : 12;
   const [hover, setHover] = useState<HoverInfo | null>(null);
@@ -613,11 +482,10 @@ export function FullMarketChoropleth({
     const out: Record<string, number> = {};
     for (const [code, bn] of Object.entries(lendingAll)) {
       if (regionSet && !regionSet.has(code)) continue;
-      if (!passesImfWbFilters(code, imfFilter, wbFilter)) continue;
       out[code] = bn;
     }
     return out;
-  }, [lendingAll, imfFilter, wbFilter, regionSet]);
+  }, [lendingAll, regionSet]);
 
   const investedOutstanding = useMemo(() => {
     const out: Record<string, number> = {};
@@ -630,43 +498,25 @@ export function FullMarketChoropleth({
     return out;
   }, []);
 
-  const ecoMap = ecoCounts ?? {};
-  const marketOn = showMarket && !showEco;
-  const marketWithEco = showMarket && Boolean(showEco && ecoCounts);
-  const investedOn = showInvested && !showEco;
-  const ecoOn = Boolean(showEco && ecoCounts) && !showMarket;
+  const marketOn = showMarket;
+  const investedOn = showInvested;
   const both = marketOn && investedOn;
 
-  /** 面填主层数值：市场放贷 bn / 展业在贷 usd / 生态样本数 */
+  /** 面填主层数值：市场放贷 bn / 展业在贷 usd */
   const fillValues = useMemo(() => {
-    if (ecoOn) {
-      const out: Record<string, number> = {};
-      for (const [code, n] of Object.entries(ecoMap)) {
-        if (n > 0 && (!regionSet || regionSet.has(code)) && passesImfWbFilters(code, imfFilter, wbFilter)) {
-          out[code] = n;
-        }
-      }
-      return out;
-    }
-    if (marketOn || marketWithEco) return lending;
+    if (marketOn) return lending;
     return Object.fromEntries(
       Object.entries(investedOutstanding)
         .filter(([k]) => !regionSet || regionSet.has(k))
         .map(([k, v]) => [k, v / 1e9]),
     );
-  }, [ecoOn, marketOn, marketWithEco, lending, investedOutstanding, ecoMap, imfFilter, wbFilter, regionSet]);
+  }, [marketOn, lending, investedOutstanding, regionSet]);
 
   const fillVals = useMemo(() => Object.values(fillValues).filter((v) => v > 0), [fillValues]);
   const maxV = useMemo(() => Math.max(...fillVals, 1e-9), [fillVals]);
   const minV = useMemo(() => Math.min(...fillVals, maxV), [fillVals, maxV]);
 
-  const intensity = (v: number) => {
-    if (ecoOn) {
-      if (!(maxV > minV)) return 1;
-      return Math.min(1, Math.max(0, (v - minV) / (maxV - minV)));
-    }
-    return logHeatNorm(v, Math.max(minV, 1e-6), maxV);
-  };
+  const intensity = (v: number) => logHeatNorm(v, Math.max(minV, 1e-6), maxV);
 
   const filteredSumBn = useMemo(
     () => Object.values(lending).reduce((s, v) => s + v, 0),
@@ -680,23 +530,6 @@ export function FullMarketChoropleth({
     () => Object.values(investedOutstanding).reduce((s, n) => s + n, 0),
     [investedOutstanding],
   );
-  const ecoSum = useMemo(() => {
-    if (ecoTotalUnique != null && ecoTotalUnique >= 0) return ecoTotalUnique;
-    return Object.entries(ecoMap).reduce((s, [code, n]) => {
-      if (!(n > 0)) return s;
-      if (marketWithEco && !passesImfWbFilters(code, imfFilter, wbFilter)) return s;
-      return s + n;
-    }, 0);
-  }, [ecoMap, marketWithEco, imfFilter, wbFilter, ecoTotalUnique]);
-  const ecoCountryCount = useMemo(
-    () =>
-      Object.entries(ecoMap).filter(([code, n]) => {
-        if (!(n > 0)) return false;
-        if (marketWithEco && !passesImfWbFilters(code, imfFilter, wbFilter)) return false;
-        return true;
-      }).length,
-    [ecoMap, marketWithEco, imfFilter, wbFilter],
-  );
   const coveredCountries = useMemo(() => Object.keys(COUNTRY_IMF_WB.byCode).length, []);
   const dataCountries = useMemo(
     () => Object.keys(lending).filter((code) => (lending[code] ?? 0) > 0).length,
@@ -705,23 +538,12 @@ export function FullMarketChoropleth({
   const investedCountryCount = PRODUCER_HOLDINGS.countries.length;
 
   const marketVsInvestedPct =
-    (marketOn || marketWithEco ? filteredSumBn : marketAllSumBn) > 0
-      ? (investedSumUsd / 1e9 / (marketOn || marketWithEco ? filteredSumBn : marketAllSumBn)) * 100
+    (marketOn ? filteredSumBn : marketAllSumBn) > 0
+      ? (investedSumUsd / 1e9 / (marketOn ? filteredSumBn : marketAllSumBn)) * 100
       : null;
-  const filterActive = imfFilter !== "all" || wbFilter !== "all";
-  const imfLabel =
-    COUNTRY_IMF_WB.imfOptions.find((o) => o.id === imfFilter)?.labelZh ?? "";
-  const wbLabel = COUNTRY_IMF_WB.wbOptions.find((o) => o.id === wbFilter)?.labelZh ?? "";
-
   const legendLowHigh = useMemo(() => {
     if (!(fillVals.length > 0)) return { low: undefined as string | undefined, high: undefined as string | undefined };
-    if (ecoOn) {
-      return {
-        low: lang === "en" ? String(Math.round(minV)) : `${Math.round(minV)} 家`,
-        high: lang === "en" ? String(Math.round(maxV)) : `${Math.round(maxV)} 家`,
-      };
-    }
-    if (marketOn || marketWithEco) {
+    if (marketOn) {
       return {
         low: formatUsdTn(minV),
         high: formatUsdTn(maxV),
@@ -735,7 +557,7 @@ export function FullMarketChoropleth({
       low: formatUsdCompact(minV * 1e9),
       high: formatUsdCompact(maxV * 1e9),
     };
-  }, [fillVals.length, ecoOn, marketOn, marketWithEco, minV, maxV, guest, lang]);
+  }, [fillVals.length, marketOn, minV, maxV, guest]);
 
   const countries = useMemo(() => {
     const topo = worldTopology as {
@@ -814,7 +636,6 @@ export function FullMarketChoropleth({
     if (!a2) return false;
     if ((fillValues[a2] ?? 0) > 0) return true;
     if (investedOn && INVESTED_BY_CODE[a2]) return true;
-    if (marketWithEco && (ecoMap[a2] ?? 0) > 0) return true;
     return false;
   };
 
@@ -846,40 +667,9 @@ export function FullMarketChoropleth({
     return out;
   }, [investedOn, projection, width, height]);
 
-  const ecoBadges = useMemo(() => {
-    if (!marketWithEco) return [] as { a2: string; x: number; y: number; n: number }[];
-    const out: { a2: string; x: number; y: number; n: number }[] = [];
-    for (const [a2, n] of Object.entries(ecoMap)) {
-      if (!(n > 0)) continue;
-      // 机构叠层跟随市场筛选
-      if (!passesImfWbFilters(a2, imfFilter, wbFilter)) continue;
-      let x: number | null = null;
-      let y: number | null = null;
-      const pin = INVESTED_BADGE_LL[a2];
-      if (pin) {
-        const p = projection(pin);
-        if (p && Number.isFinite(p[0]) && Number.isFinite(p[1])) {
-          x = p[0];
-          y = p[1];
-        }
-      }
-      if (x == null || y == null) {
-        const f = countries.features.find((ft) => a2Of(ft) === a2);
-        if (!f) continue;
-        const cxy = pathGen.centroid(f);
-        if (!cxy || !Number.isFinite(cxy[0]) || !Number.isFinite(cxy[1])) continue;
-        x = cxy[0];
-        y = cxy[1];
-      }
-      if (x < -20 || x > width + 20 || y < -20 || y > height + 20) continue;
-      out.push({ a2, x, y, n });
-    }
-    return out;
-  }, [marketWithEco, ecoMap, countries, pathGen, projection, imfFilter, wbFilter, width, height]);
-
   const mapMetricsInner = (
     <div style={{ minWidth: 0, flex: 1 }}>
-      {both || marketWithEco ? (
+      {both ? (
         <div
           style={{
             display: "flex",
@@ -889,28 +679,15 @@ export function FullMarketChoropleth({
           }}
         >
           <MapMetricBlock
-            label={`${t("全市场 · 在贷")}${filterActive ? ` · ${t("筛选后")}` : ""}`}
+            label={t("全市场 · 在贷")}
             value={formatUsdTn(filteredSumBn)}
           />
-          {both ? (
-            <MapMetricBlock label={t("展业 · 在贷")} value={maskUsd(investedSumUsd)} accent />
-          ) : null}
-          {marketWithEco ? (
-            <MapMetricBlock label={`${t(ecoLabel ?? "机构")} · ${t("样本")}`} value={lang === "en" ? String(ecoSum) : `${ecoSum} 家`} accent />
-          ) : null}
+          <MapMetricBlock label={t("展业 · 在贷")} value={maskUsd(investedSumUsd)} accent />
         </div>
       ) : (
         <MapMetricBlock
-          label={
-            ecoOn
-              ? `${t(ecoLabel ?? "其他机构")}`
-              : marketOn
-                ? `${t("全市场 · 在贷")}${filterActive ? ` · ${t("筛选后")}` : ""}`
-                : t("展业 · 已投在贷")
-          }
-          value={
-            ecoOn ? (lang === "en" ? String(ecoSum) : `${ecoSum} 家`) : marketOn ? formatUsdTn(filteredSumBn) : maskUsd(investedSumUsd)
-          }
+          label={marketOn ? t("全市场 · 在贷") : t("展业 · 已投在贷")}
+          value={marketOn ? formatUsdTn(filteredSumBn) : maskUsd(investedSumUsd)}
         />
       )}
       <div
@@ -923,31 +700,19 @@ export function FullMarketChoropleth({
           fontVariantNumeric: "tabular-nums",
         }}
       >
-        {ecoOn
-          ? `落点 ${Object.keys(fillValues).filter((k) => (fillValues[k] ?? 0) > 0).length} 国 · 样本去重 ${ecoSum} 家${filterActive ? ` · ${[imfLabel, wbLabel].filter((x) => x && !x.startsWith("全部")).join(" · ")}` : ""}`
-          : investedOn && !marketOn && !marketWithEco
-            ? `展业 ${investedCountryCount} 国 · 对照全市场 ${formatUsdTn(marketAllSumBn)}${
-                !guest && marketVsInvestedPct != null ? ` · 约 ${marketVsInvestedPct.toFixed(2)}%` : ""
-              }`
-            : marketWithEco
-              ? `覆盖 ${coveredCountries} 国 · 有数据 ${dataCountries} 国 · ${ecoLabel ?? "机构"}落点 ${ecoCountryCount} 国 · 样本去重 ${ecoSum} 家${
-                  filterActive
-                    ? ` · ${[imfFilter !== "all" ? imfLabel : "", wbFilter !== "all" ? wbLabel : ""].filter(Boolean).join(" · ")}`
-                    : ""
+        {investedOn && !marketOn
+          ? `展业 ${investedCountryCount} 国 · 对照全市场 ${formatUsdTn(marketAllSumBn)}${
+              !guest && marketVsInvestedPct != null ? ` · 约 ${marketVsInvestedPct.toFixed(2)}%` : ""
+            }`
+          : both
+            ? lang === "en"
+              ? `${coveredCountries} countries covered · ${dataCountries} with data · ${investedCountryCount} invested${
+                  !guest && marketVsInvestedPct != null ? ` · about ${marketVsInvestedPct.toFixed(2)}%` : ""
                 }`
-              : both
-                ? lang === "en"
-                  ? `${coveredCountries} countries covered · ${dataCountries} with data · ${investedCountryCount} invested${
-                      !guest && marketVsInvestedPct != null ? ` · about ${marketVsInvestedPct.toFixed(2)}%` : ""
-                    }${filterActive ? ` · ${[imfFilter !== "all" ? t(imfLabel) : "", wbFilter !== "all" ? t(wbLabel) : ""].filter(Boolean).join(" · ")}` : ""}`
-                  : `覆盖 ${coveredCountries} 国 · 有数据 ${dataCountries} 国 · 展业 ${investedCountryCount} 国${
-                    !guest && marketVsInvestedPct != null ? ` · 占比约 ${marketVsInvestedPct.toFixed(2)}%` : ""
-                  }${filterActive ? ` · ${[imfFilter !== "all" ? imfLabel : "", wbFilter !== "all" ? wbLabel : ""].filter(Boolean).join(" · ")}` : ""}`
-                : `覆盖 ${coveredCountries} 国 · 有数据 ${dataCountries} 国${
-                    filterActive
-                      ? ` · ${[imfFilter !== "all" ? imfLabel : "", wbFilter !== "all" ? wbLabel : ""].filter(Boolean).join(" · ")}`
-                      : ""
-                  }`}
+              : `覆盖 ${coveredCountries} 国 · 有数据 ${dataCountries} 国 · 展业 ${investedCountryCount} 国${
+                !guest && marketVsInvestedPct != null ? ` · 占比约 ${marketVsInvestedPct.toFixed(2)}%` : ""
+              }`
+            : `覆盖 ${coveredCountries} 国 · 有数据 ${dataCountries} 国`}
       </div>
     </div>
   );
@@ -1118,7 +883,7 @@ export function FullMarketChoropleth({
           >
             <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6, color: c.text }}>{t("市场 × 展业")}</div>
             <SteppedLegend
-              label={ecoOn ? t("样本数") : t("在贷余额")}
+              label={t("在贷余额")}
               kind={chuan ? "chuan" : "green"}
               compact
               low={legendLowHigh.low}
@@ -1185,9 +950,6 @@ export function FullMarketChoropleth({
             const dimmed = focus != null && !isFocus;
             const invested = a2 ? INVESTED_BY_CODE[a2] : undefined;
             const showInvestedMark = Boolean(investedOn && invested);
-            const ecoN = a2 ? ecoMap[a2] ?? 0 : 0;
-            const showEcoMark = Boolean(marketWithEco && ecoN > 0);
-            const showStroke = showInvestedMark || showEcoMark;
             const landColor = showInvestedMark
               ? chuan
                 ? CHUAN_INK
@@ -1210,19 +972,17 @@ export function FullMarketChoropleth({
                     ? chuan
                       ? CHUAN_CREAM
                       : "#1e3a5f"
-                    : showEcoMark
-                      ? "#1e4a7a"
-                      : isFocus
-                        ? c.accent
-                        : chuan
-                          ? "#23294622"
-                          : c.landStroke
+                    : isFocus
+                      ? c.accent
+                      : chuan
+                        ? "#23294622"
+                        : c.landStroke
                 }
-                strokeWidth={showInvestedMark ? 1.6 : showEcoMark ? 1.35 : isFocus ? 1.35 : has ? 0.45 : 0.3}
+                strokeWidth={showInvestedMark ? 1.6 : isFocus ? 1.35 : has ? 0.45 : 0.3}
                 opacity={dimmed ? 0.2 : 1}
                 style={{
                   cursor:
-                    has || showInvestedMark || showEcoMark
+                    has || showInvestedMark
                       ? "pointer"
                       : focus
                         ? "default"
@@ -1232,7 +992,7 @@ export function FullMarketChoropleth({
                   if (!a2 || dragRef.current?.moved || dragRef.current?.capturing) return;
                   const bn = lendingAll[a2] ?? 0;
                   const inv = INVESTED_BY_CODE[a2];
-                  if (!(bn > 0) && !inv && !(marketWithEco && ecoN > 0)) return;
+                  if (!(bn > 0) && !inv) return;
                   const nbfc = summarizeNbfcForCountry(a2);
                   const rect = (ev.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
                   setHover({
@@ -1242,7 +1002,6 @@ export function FullMarketChoropleth({
                     investedUsd: inv?.outstanding_usd_for_heat ?? 0,
                     investedInvestmentUsd: inv?.investment_usd ?? 0,
                     investedCount: inv?.producers.length ?? 0,
-                    ecoCount: marketWithEco || ecoOn ? ecoN : 0,
                     nbfcCount: nbfc?.nbfcCountDisplay ?? "",
                     defaultRate: nbfc?.rows.find((r) => r.default_rate.trim())?.default_rate ?? "",
                     x: ev.clientX - rect.left,
@@ -1253,8 +1012,7 @@ export function FullMarketChoropleth({
                   if (!a2 || dragRef.current?.moved || dragRef.current?.capturing) return;
                   const bn = lendingAll[a2] ?? 0;
                   const inv = INVESTED_BY_CODE[a2];
-                  const ecoN = ecoMap[a2] ?? 0;
-                  if (!(bn > 0) && !inv && !(marketWithEco && ecoN > 0)) return;
+                  if (!(bn > 0) && !inv) return;
                   const nbfc = summarizeNbfcForCountry(a2);
                   const rect = (ev.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
                   setHover({
@@ -1264,7 +1022,6 @@ export function FullMarketChoropleth({
                     investedUsd: inv?.outstanding_usd_for_heat ?? 0,
                     investedInvestmentUsd: inv?.investment_usd ?? 0,
                     investedCount: inv?.producers.length ?? 0,
-                    ecoCount: marketWithEco || ecoOn ? ecoN : 0,
                     nbfcCount: nbfc?.nbfcCountDisplay ?? "",
                     defaultRate: nbfc?.rows.find((r) => r.default_rate.trim())?.default_rate ?? "",
                     x: ev.clientX - rect.left,
@@ -1295,16 +1052,16 @@ export function FullMarketChoropleth({
                 );
               })()
             : null}
-          {/* 展业标记：国家名或家数；机构叠层仍用数字 */}
-          {(investedOn ? investedBadges : ecoBadges).map((b) =>
-            investedOn && investedMarker === "name" ? (
+          {/* 展业标记：国家名或家数 */}
+          {(investedOn ? investedBadges : []).map((b) =>
+            investedMarker === "name" ? (
               <InvestedNameMark key={`badge-${b.a2}`} a2={b.a2} x={b.x} y={b.y} />
             ) : (
               <g key={`badge-${b.a2}`} data-a2={b.a2} data-invested-badge={b.a2} style={{ cursor: "pointer" }}>
                 <circle
                   cx={b.x}
                   cy={b.y}
-                  r={marketWithEco ? 11 : 9}
+                  r={9}
                   fill="#1e4a7a"
                   stroke="#fff"
                   strokeWidth={1.4}
@@ -1314,7 +1071,7 @@ export function FullMarketChoropleth({
                   y={b.y + 3.8}
                   textAnchor="middle"
                   fill="#fff"
-                  fontSize={marketWithEco && b.n >= 10 ? 9 : 10}
+                  fontSize={10}
                   fontWeight={700}
                   fontFamily="system-ui, sans-serif"
                   style={{ pointerEvents: "none" }}
@@ -1350,11 +1107,6 @@ export function FullMarketChoropleth({
             {hover.defaultRate ? (
               <div style={{ color: c.textTertiary }}>{t("违约/不良")} {hover.defaultRate}</div>
             ) : null}
-            {(marketWithEco || ecoOn) && hover.ecoCount > 0 ? (
-              <div style={{ color: c.accent }}>
-                {ecoLabel ?? "机构"} {hover.ecoCount} 家
-              </div>
-            ) : null}
             {investedOn && hover.investedUsd > 0 ? (
               <div style={{ color: c.accent }}>{t("展业在贷")} {maskUsd(hover.investedUsd)}</div>
             ) : null}
@@ -1375,18 +1127,12 @@ export function FullMarketChoropleth({
         ) : null}
 
         {focus && bottomLegend ? (
-          <DetailPanel
-            code={focus}
-            onClose={closeDetail}
-            overlay
-            unmasked={unmasked}
-            fillScreen={detailFill}
-          />
+          <DetailPanel code={focus} onClose={closeDetail} overlay />
         ) : null}
       </div>
 
       {focus && !bottomLegend ? (
-        <DetailPanel code={focus} onClose={closeDetail} unmasked={unmasked} fillScreen={detailFill} />
+        <DetailPanel code={focus} onClose={closeDetail} />
       ) : null}
 
       {!focus && !both ? (
@@ -1394,31 +1140,22 @@ export function FullMarketChoropleth({
           title={
             fill
               ? undefined
-              : ecoOn
-                ? t(ecoLabel ?? "机构")
-                : marketWithEco
-                  ? `${t("全市场")} × ${t(ecoLabel ?? "机构")}`
-                  : both
-                    ? t("市场 × 展业")
-                    : marketOn
-                      ? t("全市场")
-                      : t("展业")
+              : both
+                ? t("市场 × 展业")
+                : marketOn
+                  ? t("全市场")
+                  : t("展业")
           }
           placement={place}
           overlay={fill}
         >
           <SteppedLegend
-            label={ecoOn ? t("样本数") : t("在贷余额")}
+            label={t("在贷余额")}
             kind={chuan ? "chuan" : "green"}
             compact={bottomLegend}
             low={legendLowHigh.low}
             high={legendLowHigh.high}
           />
-          {marketWithEco ? (
-            <div style={{ fontSize: 11, color: c.textTertiary, marginTop: 6, lineHeight: 1.4 }}>
-              深蓝描边 + 圆点数字 = {ecoLabel ?? "机构"}样本（含全球网络枢纽落点）
-            </div>
-          ) : null}
         </MapSideLegend>
       ) : null}
     </div>

@@ -1,39 +1,5 @@
 /** 整句对照。只翻译原文里已经写明的内容，不补数字、不补条例没有写的结论。 */
 export const EXACT_EN: Record<string, string> = {
-  "个人消费贷日息上限：2024 起 0.3%、2025 起 0.2%、2026 起 0.1%（OJK SEOJK 19/06/2023）。":
-    "Daily-interest cap on personal consumer loans: 0.3% from 2024, 0.2% from 2025, 0.1% from 2026 (OJK SEOJK 19/06/2023).",
-  "网贷须持牌并报送（POJK 40/2024，含单户上限）。分期主体收窄为银行与融资公司（POJK 32/2025）。":
-    "Online lending must be licensed and reported (POJK 40/2024, including a per-borrower cap). Installment lending is narrowed to banks and finance companies (POJK 32/2025).",
-  "POJK 40/2024 禁止跨境，并设最低股权。":
-    "POJK 40/2024 bans cross-border activity and sets a minimum equity stake.",
-  "催收与紧急联系人规范随 SEOJK 19/06/2023 收紧。分期新规另要求披露与催收合规。数据本地化与隐私法条文本地未收录。":
-    "Collection and emergency-contact rules tightened with SEOJK 19/06/2023. The newer installment rules also require disclosure and collection compliance. The local text on data localization and privacy is not on file.",
-  "BSP Circular 1133：名义利率不超过 6%/月，有效利率不超过 15%/月，逾期费不超过 5%/月，总成本不超过本金 100%。":
-    "BSP Circular 1133: nominal interest no more than 6% a month, effective interest no more than 15% a month, late fees no more than 5% a month, and total cost no more than 100% of principal.",
-  "线上放贷须 SEC 放贷或融资牌照加 OLP 资格；MC 20（2026）解除新设禁令，但提高实缴资本，单主体最多 5 个 OLP。":
-    "Online lending needs an SEC lending or financing license plus OLP status. MC 20 (2026) lifts the ban on new firms, raises paid-in capital, and allows at most five OLPs per entity.",
-  "外资持股受限，需本地合作拿牌（点点 2025）。":
-    "Foreign ownership is restricted. A local partner is needed for the license (Diandian, 2025).",
-  "MC 20 要求贷前披露总额、到手金额、利率/EIR、费用与期数，并登记 CIC。未注册 OLP 曾被要求下架。数据本地化与隐私法条文本地未收录。":
-    "MC 20 requires pre-loan disclosure of the total, the amount received, the rate or EIR, fees, and tenor, plus CIC registration. Unregistered OLPs have been ordered off the store. The local text on data localization and privacy is not on file.",
-  "BOT 有效利率上限：个人贷约 25%/年（有车证担保约 24%），Nano Finance 约 33%/年，信用卡约 16%/年。个人贷按收入核定额度。":
-    "BOT effective-rate cap: personal loans about 25% a year (about 24% with a vehicle-registration pledge), Nano Finance about 33% a year, credit cards about 16% a year. Personal-loan limits are set from income.",
-  "本地仅交叉到禁止类提前还款费，催收行为、数据本地化与隐私法条文未收录。":
-    "Local sources here only reach the banned class of prepayment fees. Collection conduct, data localization, and the privacy statute are not on file.",
-  "须披露全口径 APR 与关键事实说明，并保留冷静期。单一法定利率上限本地未收录。":
-    "The full APR and a key-facts statement must be disclosed, and a cooling-off period kept. A single statutory rate cap is not in local sources.",
-  "线上消费贷必须落在受监管实体（银行或 NBFC），资金须在持牌机构与借款人之间直达。LSP 不得截留资金。2026-08 草案拟禁止 NBFC 做循环授信、只留期限贷（发卡 NBFC 除外），征求意见至 2026-08-28。":
-    "Online consumer credit must sit in a regulated entity (a bank or NBFC), and funds must go directly between the licensed institution and the borrower. An LSP may not hold the funds. An August 2026 draft would bar NBFCs from revolving credit and leave only term loans (card-issuing NBFCs excepted). Comments run through 2026-08-28.",
-  "获客与催收可以外包给 LSP，持牌机构的合规责任不因此减少。违约损失担保另有拨备与资本规则。数据本地化与隐私法条文本地未收录。":
-    "Acquisition and collection may be outsourced to an LSP. The licensed institution's compliance duty does not shrink because of that. Default-loss guarantees have separate provisioning and capital rules. The local text on data localization and privacy is not on file.",
-  "银行对《放债人条例》利率限制有豁免；年利率超过约 36% 须自证合理，通常不应超过约 48%。":
-    "Banks are exempt from the interest limits in the Money Lenders Ordinance. A rate above about 36% a year must be shown to be reasonable, and it generally should not exceed about 48%.",
-  "数字银行沿用金管局授权指引，审慎标准与传统银行相同。2024 年 Virtual Bank 更名为 Digital Bank，年报认为现有牌照数量合适、暂不强推新增。吸储牌照与放债人牌照分轨。":
-    "Digital banks follow the HKMA authorization guideline, with the same prudential standard as traditional banks. In 2024 Virtual Bank was renamed Digital Bank. The annual report treats the current number of licenses as adequate and does not push for more. Deposit-taking and money-lender licenses stay on separate tracks.",
-  "GSMA Consumer Survey 2024 没有该国读数。该调查只覆盖 15 个中低收入经济体，并只分城镇和农村。":
-    "GSMA Consumer Survey 2024 has no reading for this country. The survey covers only 15 lower- and middle-income economies, and it splits only urban and rural.",
-  "世界银行 WDI IT.NET.USER.ZS（国际电信联盟）在 2015–2025 没有该国读数。":
-    "World Bank WDI IT.NET.USER.ZS (International Telecommunication Union) has no reading for this country in 2015–2025.",
 
   "标准资产证券化（银行、小型银行、全印金融机构、含住房金融公司在内的非银行金融公司）":
     "Standard-asset securitization (banks, small finance banks, all-India financial institutions, and NBFCs including housing-finance companies)",

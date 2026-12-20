@@ -22,18 +22,3 @@ export type CountryImfWbDataset = {
 
 export const COUNTRY_IMF_WB = raw as CountryImfWbDataset;
 
-export function getCountryImfWb(code: string): CountryImfWbRow | undefined {
-  return COUNTRY_IMF_WB.byCode[code];
-}
-
-export function passesImfWbFilters(
-  code: string,
-  imfId: string,
-  wbId: string,
-): boolean {
-  const row = COUNTRY_IMF_WB.byCode[code];
-  if (!row) return imfId === "all" && wbId === "all";
-  if (imfId !== "all" && row.imfDevTag !== imfId) return false;
-  if (wbId !== "all" && row.wbIncome !== wbId) return false;
-  return true;
-}

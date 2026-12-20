@@ -83,12 +83,6 @@ export const INVESTED_BY_CODE: Record<string, InvestedCountry> = Object.fromEntr
   PRODUCER_HOLDINGS.countries.map((c) => [c.country_code, c]),
 );
 
-/** 各国热力在贷之和（生产商账面在贷；缺数国用基金投资额近似） */
-export const TOTAL_OUTSTANDING_HEAT_USD = PRODUCER_HOLDINGS.countries.reduce(
-  (s, c) => s + (c.outstanding_usd_for_heat || 0),
-  0,
-);
-
 /** 美元金额用中文单位：万 / 亿 / 万亿。 */
 export function formatUsdZh(n: number | null | undefined): string {
   if (n == null || !Number.isFinite(n)) return "—";

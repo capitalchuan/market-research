@@ -1,13 +1,6 @@
 import raw from "./country-zoom-details.json";
 import { COUNTRY_LABEL_ZH, NBFC_STATS } from "./nbfcCountryStats";
 
-export type PlayFinanceApp = {
-  rank: number;
-  name: string;
-  developer: string;
-  url?: string;
-};
-
 export type CountryZoomDetail = {
   country_code: string;
   as_of: string;
@@ -17,10 +10,9 @@ export type CountryZoomDetail = {
   population_millions: number;
   demographic_note: string;
   population_source: string;
-  top_free_finance: PlayFinanceApp[];
 };
 
-export const COUNTRY_ZOOM_DETAILS: CountryZoomDetail[] = raw as CountryZoomDetail[];
+const COUNTRY_ZOOM_DETAILS = raw as CountryZoomDetail[];
 
 export const COUNTRY_ZOOM_BY_CODE: Record<string, CountryZoomDetail> = Object.fromEntries(
   COUNTRY_ZOOM_DETAILS.map((d) => [d.country_code, d]),
@@ -67,8 +59,4 @@ export function summarizeNbfcForCountry(code: string): NbfcCountrySummary | null
     })),
     nbfcCountDisplay: counts.length ? counts.join(" · ") : "—",
   };
-}
-
-export function playFinanceChartUrl(code: string): string {
-  return `https://play.google.com/store/apps/category/FINANCE?hl=en&gl=${code}`;
 }
