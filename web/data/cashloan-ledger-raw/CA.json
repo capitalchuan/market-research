@@ -1,0 +1,862 @@
+{
+  "iso2": "CA",
+  "ok": true,
+  "asOf": "2026-12-20",
+  "chartUrl": "https://play.google.com/store/apps/category/FINANCE?hl=en&gl=CA",
+  "requested": 100,
+  "chartCount": 100,
+  "kept": 6,
+  "chart": [
+    {
+      "storeRank": 1,
+      "pkg": "com.google.android.apps.walletnfcrel",
+      "title": "Google Wallet",
+      "developer": "Google LLC",
+      "installs": "1,000,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.walletnfcrel"
+    },
+    {
+      "storeRank": 2,
+      "pkg": "com.cibc.android.mobi",
+      "title": "CIBC Mobile Banking®",
+      "developer": "CIBC",
+      "installs": "5,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.cibc.android.mobi"
+    },
+    {
+      "storeRank": 3,
+      "pkg": "com.paypal.android.p2pmobile",
+      "title": "PayPal - Pay, Send, Save",
+      "developer": "PayPal Mobile",
+      "installs": "500,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.paypal.android.p2pmobile"
+    },
+    {
+      "storeRank": 4,
+      "pkg": "io.unlo",
+      "title": "Unlocked: Get Paid",
+      "developer": "The Spotlight - Online Make Money Earning Apps",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=io.unlo"
+    },
+    {
+      "storeRank": 5,
+      "pkg": "com.td",
+      "title": "TD Canada",
+      "developer": "TD Bank Group",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.td"
+    },
+    {
+      "storeRank": 6,
+      "pkg": "com.rbc.mobile.android",
+      "title": "RBC Mobile",
+      "developer": "Royal Bank of Canada",
+      "installs": "5,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.rbc.mobile.android"
+    },
+    {
+      "storeRank": 7,
+      "pkg": "com.wealthsimple.trade",
+      "title": "Wealthsimple - Grow your money",
+      "developer": "Wealthsimple",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.wealthsimple.trade"
+    },
+    {
+      "storeRank": 8,
+      "pkg": "com.bmo.mobile",
+      "title": "BMO Mobile Banking",
+      "developer": "BMO",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.bmo.mobile"
+    },
+    {
+      "storeRank": 9,
+      "pkg": "ca.koho",
+      "title": "KOHO: Canada's Money App",
+      "developer": "KOHO Financial",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.koho"
+    },
+    {
+      "storeRank": 10,
+      "pkg": "com.freecash.app2",
+      "title": "Freecash - Get Rewarded",
+      "developer": "Freecash",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.freecash.app2"
+    },
+    {
+      "storeRank": 11,
+      "pkg": "com.scotiabank.banking",
+      "title": "Scotiabank Mobile Banking",
+      "developer": "Scotiabank",
+      "installs": "5,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.scotiabank.banking"
+    },
+    {
+      "storeRank": 12,
+      "pkg": "ca.capitalone.enterprisemobilebanking",
+      "title": "Capital One Canada",
+      "developer": "Capital One Services, LLC",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.capitalone.enterprisemobilebanking"
+    },
+    {
+      "storeRank": 13,
+      "pkg": "com.transferwise.android",
+      "title": "Wise: International Transfers",
+      "developer": "Wise Payments Ltd.",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.transferwise.android"
+    },
+    {
+      "storeRank": 14,
+      "pkg": "com.td.investing.lite",
+      "title": "TD Easy Trade",
+      "developer": "TD Bank Group",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.td.investing.lite"
+    },
+    {
+      "storeRank": 15,
+      "pkg": "com.remitly.androidapp",
+      "title": "Remitly: Money transfer app",
+      "developer": "Remitly",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.remitly.androidapp"
+    },
+    {
+      "storeRank": 16,
+      "pkg": "ca.tangerine.clients.banking.app",
+      "title": "Tangerine Mobile Banking",
+      "developer": "Tangerine Bank",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.tangerine.clients.banking.app"
+    },
+    {
+      "storeRank": 17,
+      "pkg": "ca.manulife.MobileGBRS",
+      "title": "Manulife Mobile",
+      "developer": "The Manufacturers Life Insurance Company",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.manulife.MobileGBRS"
+    },
+    {
+      "storeRank": 18,
+      "pkg": "ca.pcfinancial.bank",
+      "title": "PC Financial Mobile",
+      "developer": "PC Bank",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.pcfinancial.bank"
+    },
+    {
+      "storeRank": 19,
+      "pkg": "com.myklarnamobile",
+      "title": "Klarna: Smarter everyday money",
+      "developer": "Klarna Bank AB (publ)",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.myklarnamobile"
+    },
+    {
+      "storeRank": 20,
+      "pkg": "com.sunlife.ca.mysunlife",
+      "title": "my Sunlife (CA)",
+      "developer": "Sun Life",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.sunlife.ca.mysunlife"
+    },
+    {
+      "storeRank": 21,
+      "pkg": "com.intact",
+      "title": "Intact Insurance: Mobile app",
+      "developer": "Intact Insurance",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.intact"
+    },
+    {
+      "storeRank": 22,
+      "pkg": "ca.bnc.android",
+      "title": "National Bank of Canada",
+      "developer": "Banque Nationale du Canada",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.bnc.android"
+    },
+    {
+      "storeRank": 23,
+      "pkg": "com.neofinancial.neo",
+      "title": "Neo Financial",
+      "developer": "Neo Financial",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.neofinancial.neo"
+    },
+    {
+      "storeRank": 24,
+      "pkg": "com.flexiti.customers",
+      "title": "Flexiti Financial",
+      "developer": "Flexiti Financial Inc",
+      "installs": "50,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.flexiti.customers"
+    },
+    {
+      "storeRank": 25,
+      "pkg": "com.breeapp",
+      "title": "Bree: Canada's Cash App",
+      "developer": "Bree Technologies Ltd.",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.breeapp"
+    },
+    {
+      "storeRank": 26,
+      "pkg": "com.desjardins.mobile",
+      "title": "Desjardins mobile services",
+      "developer": "Desjardins",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.desjardins.mobile"
+    },
+    {
+      "storeRank": 27,
+      "pkg": "com.belairdirect",
+      "title": "belairdirect digital insurance",
+      "developer": "belairdirect",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.belairdirect"
+    },
+    {
+      "storeRank": 28,
+      "pkg": "com.cardwallet.secure.ccwalletapp",
+      "title": "Card Wallet",
+      "developer": "Digital card wallet app",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.cardwallet.secure.ccwalletapp"
+    },
+    {
+      "storeRank": 29,
+      "pkg": "bu.app.android",
+      "title": "Bitunix Pro: Buy BTC & Crypto",
+      "developer": "Bitunix Pro",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=bu.app.android"
+    },
+    {
+      "storeRank": 30,
+      "pkg": "com.taptapsend",
+      "title": "Taptap Send: Money Transfer",
+      "developer": "Taptap Send, Inc.",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.taptapsend"
+    },
+    {
+      "storeRank": 31,
+      "pkg": "com.mgi.moneygram",
+      "title": "MoneyGram®: Money Transfer",
+      "developer": "MGI",
+      "installs": "5,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.mgi.moneygram"
+    },
+    {
+      "storeRank": 32,
+      "pkg": "com.desjardins.mobile.dsf.age",
+      "title": "Omni by Desjardins",
+      "developer": "Desjardins",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.desjardins.mobile.dsf.age"
+    },
+    {
+      "storeRank": 33,
+      "pkg": "comm.mybeaconapp",
+      "title": "My Beacon: Send Money to India",
+      "developer": "My Beacon",
+      "installs": "50,000+",
+      "url": "https://play.google.com/store/apps/details?id=comm.mybeaconapp"
+    },
+    {
+      "storeRank": 34,
+      "pkg": "com.lemonadeFinance.android",
+      "title": "LemFi — Send. Save. Grow.",
+      "developer": "Pomelo Technology Inc",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.lemonadeFinance.android"
+    },
+    {
+      "storeRank": 35,
+      "pkg": "com.borrowell.strangelove",
+      "title": "Borrowell: Credit Score Canada",
+      "developer": "Borrowell Inc.",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.borrowell.strangelove"
+    },
+    {
+      "storeRank": 36,
+      "pkg": "com.rogers.banking",
+      "title": "Rogers Bank",
+      "developer": "Rogers Bank",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.rogers.banking"
+    },
+    {
+      "storeRank": 37,
+      "pkg": "com.inalco.mobile",
+      "title": "iA Mobile",
+      "developer": "Industrielle Alliance",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.inalco.mobile"
+    },
+    {
+      "storeRank": 38,
+      "pkg": "com.finabanx.droid.icash",
+      "title": "iCash - Instant Mobile Loans",
+      "developer": "Finabanx",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.finabanx.droid.icash"
+    },
+    {
+      "storeRank": 39,
+      "pkg": "com.geniuscash.app",
+      "title": "GeniusCash: Money & Rewards",
+      "developer": "moneyGenius",
+      "installs": "50,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.geniuscash.app"
+    },
+    {
+      "storeRank": 40,
+      "pkg": "com.btcc.hy",
+      "title": "BTCC - Trade Bitcoin & Crypto",
+      "developer": "BTCC.COM",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.btcc.hy"
+    },
+    {
+      "storeRank": 41,
+      "pkg": "com.moneymart.digitalstore",
+      "title": "Money Mart - Canada",
+      "developer": "DFC Global Corp",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.moneymart.digitalstore"
+    },
+    {
+      "storeRank": 42,
+      "pkg": "com.westernunion.moneytransferr3app.ca",
+      "title": "Western Union Send Money CA",
+      "developer": "Western Union Apps",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.westernunion.moneytransferr3app.ca"
+    },
+    {
+      "storeRank": 43,
+      "pkg": "com.cakh.hub.wty",
+      "title": "Loan Calc Hub",
+      "developer": "AppDsgnur",
+      "installs": "5,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.cakh.hub.wty"
+    },
+    {
+      "storeRank": 44,
+      "pkg": "com.td.insurance",
+      "title": "TD Insurance",
+      "developer": "TD General Insurance Company",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.td.insurance"
+    },
+    {
+      "storeRank": 45,
+      "pkg": "com.americanexpress.android.acctsvcs.ca",
+      "title": "Amex Canada",
+      "developer": "American Express",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.americanexpress.android.acctsvcs.ca"
+    },
+    {
+      "storeRank": 46,
+      "pkg": "com.questrade.questmobile",
+      "title": "Questrade: Invest & Trade",
+      "developer": "Questrade",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.questrade.questmobile"
+    },
+    {
+      "storeRank": 47,
+      "pkg": "ca.dgag.ajusto",
+      "title": "Desjardins Insurance Home-Auto",
+      "developer": "Desjardins",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.dgag.ajusto"
+    },
+    {
+      "storeRank": 48,
+      "pkg": "com.tradingview.tradingviewapp",
+      "title": "TradingView: Track All Markets",
+      "developer": "TradingView Inc.",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp"
+    },
+    {
+      "storeRank": 49,
+      "pkg": "com.ria.moneytransfer",
+      "title": "Ria Money Transfer",
+      "developer": "Ria Money Transfer (Ria Financial)",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.ria.moneytransfer"
+    },
+    {
+      "storeRank": 50,
+      "pkg": "com.eqbank.eqbank",
+      "title": "EQ Bank Mobile Banking",
+      "developer": "EQ Bank",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.eqbank.eqbank"
+    },
+    {
+      "storeRank": 51,
+      "pkg": "com.td.myspend",
+      "title": "TD MySpend",
+      "developer": "TD Bank Group",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.td.myspend"
+    },
+    {
+      "storeRank": 52,
+      "pkg": "com.pcfinancial.mobile",
+      "title": "Simplii Financial",
+      "developer": "CIBC",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.pcfinancial.mobile"
+    },
+    {
+      "storeRank": 53,
+      "pkg": "com.creditkarma.mobile.international",
+      "title": "Credit Karma — Credit Score",
+      "developer": "Credit Karma, LLC",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.creditkarma.mobile.international"
+    },
+    {
+      "storeRank": 54,
+      "pkg": "com.cashmoney.makemoneyonline.cashrewards",
+      "title": "FreeCash: Earn Money Online",
+      "developer": "AppElvora App Lab",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.cashmoney.makemoneyonline.cashrewards"
+    },
+    {
+      "storeRank": 55,
+      "pkg": "de.empfohlen",
+      "title": "Testerup: Test & Earn Rewards",
+      "developer": "aestimium GmbH",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=de.empfohlen"
+    },
+    {
+      "storeRank": 56,
+      "pkg": "com.kraken.invest.app",
+      "title": "Kraken: Buy Crypto & Stocks",
+      "developer": "Payward, Inc.",
+      "installs": "5,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.kraken.invest.app"
+    },
+    {
+      "storeRank": 57,
+      "pkg": "com.driversnote.driversnote",
+      "title": "Mileage Tracker by Driversnote",
+      "developer": "Driversnote Mileage Tracker",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.driversnote.driversnote"
+    },
+    {
+      "storeRank": 58,
+      "pkg": "com.clearscore.mobile",
+      "title": "ClearScore: Credit Score Check",
+      "developer": "ClearScore",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.clearscore.mobile"
+    },
+    {
+      "storeRank": 59,
+      "pkg": "com.desjardins.employerd",
+      "title": "Employer D",
+      "developer": "Desjardins",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.desjardins.employerd"
+    },
+    {
+      "storeRank": 60,
+      "pkg": "com.blackhawk.myprepaidcenter",
+      "title": "My Card Wallet",
+      "developer": "Blackhawk Network",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.blackhawk.myprepaidcenter"
+    },
+    {
+      "storeRank": 61,
+      "pkg": "com.lacapitale.mobile",
+      "title": "Beneva",
+      "developer": "Beneva",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.lacapitale.mobile"
+    },
+    {
+      "storeRank": 62,
+      "pkg": "com.loans.instant.cash.advance.app",
+      "title": "Instant Cash Advance: CashHoop",
+      "developer": "Biskup Apps",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.loans.instant.cash.advance.app"
+    },
+    {
+      "storeRank": 63,
+      "pkg": "com.cashzy.ear.app",
+      "title": "Cashzy: Earn Money & Rewards",
+      "developer": "Cashzy",
+      "installs": "10,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.cashzy.ear.app"
+    },
+    {
+      "storeRank": 64,
+      "pkg": "com.rbc.ventures.mydoh",
+      "title": "Mydoh - Youth Money App & Card",
+      "developer": "Royal Bank of Canada",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.rbc.ventures.mydoh"
+    },
+    {
+      "storeRank": 65,
+      "pkg": "com.coinbase.android",
+      "title": "Coinbase: Buy Crypto & Stocks",
+      "developer": "Coinbase Inc",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.coinbase.android"
+    },
+    {
+      "storeRank": 66,
+      "pkg": "ca.investly",
+      "title": "Investly: Simple investing",
+      "developer": "Fidelity Canada",
+      "installs": "50,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.investly"
+    },
+    {
+      "storeRank": 67,
+      "pkg": "com.lagom",
+      "title": "Axi Trading Platform",
+      "developer": "AxiTrader",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.lagom"
+    },
+    {
+      "storeRank": 68,
+      "pkg": "com.instant.cash.advance.loan.app",
+      "title": "Instant Cash Advance Loan App",
+      "developer": "Fast Online Loans",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.instant.cash.advance.loan.app"
+    },
+    {
+      "storeRank": 69,
+      "pkg": "com.desjardins.mobile.disnat",
+      "title": "Disnat",
+      "developer": "Desjardins",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.desjardins.mobile.disnat"
+    },
+    {
+      "storeRank": 70,
+      "pkg": "com.desjardins.caissescolaire",
+      "title": "School caisse",
+      "developer": "Desjardins",
+      "installs": "10,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.desjardins.caissescolaire"
+    },
+    {
+      "storeRank": 71,
+      "pkg": "com.shaketh",
+      "title": "Shakepay: Buy Bitcoin Canada",
+      "developer": "Shakepay",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.shaketh"
+    },
+    {
+      "storeRank": 72,
+      "pkg": "com.loanimpulse.cash.advance",
+      "title": "Cash Advance – Quick Borrow",
+      "developer": "TIMECORE Studio",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.loanimpulse.cash.advance"
+    },
+    {
+      "storeRank": 73,
+      "pkg": "com.Splitwise.SplitwiseMobile",
+      "title": "Splitwise",
+      "developer": "Splitwise",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile"
+    },
+    {
+      "storeRank": 74,
+      "pkg": "com.lodavo.app",
+      "title": "Lodavo: Prize-Linked Savings",
+      "developer": "Lodavo",
+      "installs": "1,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.lodavo.app"
+    },
+    {
+      "storeRank": 75,
+      "pkg": "ca.allstate.blueocean",
+      "title": "Allstate",
+      "developer": "Allstate Canada",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.allstate.blueocean"
+    },
+    {
+      "storeRank": 76,
+      "pkg": "com.moomoo.trade.ca",
+      "title": "moomoo - Invest & Trade",
+      "developer": "Moomoo Technologies Inc.",
+      "installs": "10,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.moomoo.trade.ca"
+    },
+    {
+      "storeRank": 77,
+      "pkg": "com.wallet.crypto.trustapp",
+      "title": "Trust: Crypto & Bitcoin Wallet",
+      "developer": "DApps Platform, Inc.",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp"
+    },
+    {
+      "storeRank": 78,
+      "pkg": "ca.tpic.ajusto",
+      "title": "The Personal",
+      "developer": "La Personnelle Assurance - The Personal Insurance",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=ca.tpic.ajusto"
+    },
+    {
+      "storeRank": 79,
+      "pkg": "com.atb.ATBMobile",
+      "title": "ATB Personal - Mobile Banking",
+      "developer": "ATB Financial Online",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.atb.ATBMobile"
+    },
+    {
+      "storeRank": 80,
+      "pkg": "com.goeasy.goeasyconnect",
+      "title": "goeasy Connect",
+      "developer": "goeasy mobile",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.goeasy.goeasyconnect"
+    },
+    {
+      "storeRank": 81,
+      "pkg": "com.scotiabank.trade",
+      "title": "Scotia iTRADE mobile",
+      "developer": "Scotiabank",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.scotiabank.trade"
+    },
+    {
+      "storeRank": 82,
+      "pkg": "com.fusionmedia.investing",
+      "title": "Investing.com: Stock Market",
+      "developer": "INVESTING.com",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.fusionmedia.investing"
+    },
+    {
+      "storeRank": 83,
+      "pkg": "com.xhapapp.calculator.pure",
+      "title": "Pure Loan Calculator",
+      "developer": "Appelopment V",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.xhapapp.calculator.pure"
+    },
+    {
+      "storeRank": 84,
+      "pkg": "com.revolut.revolut",
+      "title": "Revolut",
+      "developer": "Revolut Ltd",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+    },
+    {
+      "storeRank": 85,
+      "pkg": "instant.cash.now.quick.loan.app",
+      "title": "PovaLoan: Instant Cash Advance",
+      "developer": "Bilid",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=instant.cash.now.quick.loan.app"
+    },
+    {
+      "storeRank": 86,
+      "pkg": "com.phonepe.app",
+      "title": "PhonePe UPI, Personal Loan App",
+      "developer": "PhonePe",
+      "installs": "1,000,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.phonepe.app"
+    },
+    {
+      "storeRank": 87,
+      "pkg": "com.app.fynk",
+      "title": "Feenko: Subscription Manager",
+      "developer": "GotYourBack Technologies LTD",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.app.fynk"
+    },
+    {
+      "storeRank": 88,
+      "pkg": "com.myairtelapp",
+      "title": "Airtel: Recharge, Bank & Loans",
+      "developer": "Airtel",
+      "installs": "500,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.myairtelapp"
+    },
+    {
+      "storeRank": 89,
+      "pkg": "net.metaquotes.metatrader5",
+      "title": "MetaTrader 5 — Forex, Stocks",
+      "developer": "MetaQuotes Software Corp.",
+      "installs": "50,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5"
+    },
+    {
+      "storeRank": 90,
+      "pkg": "com.yahoo.mobile.client.android.finance",
+      "title": "Yahoo Finance: Stocks & News",
+      "developer": "Yahoo",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.yahoo.mobile.client.android.finance"
+    },
+    {
+      "storeRank": 91,
+      "pkg": "org.dayup.stocks.ca",
+      "title": "Webull: Trade Stocks & Options",
+      "developer": "Webull Technologies Pte. Ltd.",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=org.dayup.stocks.ca"
+    },
+    {
+      "storeRank": 92,
+      "pkg": "com.mtngroupfintech.consumerapp",
+      "title": "MoMo PSB NG",
+      "developer": "MTN GROUP FINTECH (PTY) LTD",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.mtngroupfintech.consumerapp"
+    },
+    {
+      "storeRank": 93,
+      "pkg": "com.hdfcbank.android.now",
+      "title": "HDFC Bank App: Banking & Cards",
+      "developer": "HDFC BANK",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.hdfcbank.android.now"
+    },
+    {
+      "storeRank": 94,
+      "pkg": "com.sptoday",
+      "title": "الليرة اليوم",
+      "developer": "Kashaf",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.sptoday"
+    },
+    {
+      "storeRank": 95,
+      "pkg": "com.mychime.waveremit.app",
+      "title": "Sendwave: Send Money Abroad",
+      "developer": "Sendwave",
+      "installs": "5,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.mychime.waveremit.app"
+    },
+    {
+      "storeRank": 96,
+      "pkg": "com.netcoins.app",
+      "title": "Netcoins: Buy Crypto Easily",
+      "developer": "Netcoins Inc",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.netcoins.app"
+    },
+    {
+      "storeRank": 97,
+      "pkg": "cash.advance.now.instant.money.app",
+      "title": "Instant Loans for Bad Credit",
+      "developer": "SMT-Group",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=cash.advance.now.instant.money.app"
+    },
+    {
+      "storeRank": 98,
+      "pkg": "com.pesapeer.app",
+      "title": "Pesa: Money Transfer",
+      "developer": "Pesapeer Inc",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.pesapeer.app"
+    },
+    {
+      "storeRank": 99,
+      "pkg": "com.pocketoption.broker",
+      "title": "Pocket Option",
+      "developer": "Pocket Investments S.R.L.",
+      "installs": "10,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.pocketoption.broker"
+    },
+    {
+      "storeRank": 100,
+      "pkg": "creditcard.findbestcreditcard.appyforcreditcard.creditcardonline",
+      "title": "Apply for Virtual Credit Card",
+      "developer": "Qevora App Lab",
+      "installs": "10,000+",
+      "url": "https://play.google.com/store/apps/details?id=creditcard.findbestcreditcard.appyforcreditcard.creditcardonline"
+    }
+  ],
+  "apps": [
+    {
+      "storeRank": 38,
+      "pkg": "com.finabanx.droid.icash",
+      "title": "iCash - Instant Mobile Loans",
+      "developer": "Finabanx",
+      "installs": "500,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.finabanx.droid.icash"
+    },
+    {
+      "storeRank": 62,
+      "pkg": "com.loans.instant.cash.advance.app",
+      "title": "Instant Cash Advance: CashHoop",
+      "developer": "Biskup Apps",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.loans.instant.cash.advance.app"
+    },
+    {
+      "storeRank": 68,
+      "pkg": "com.instant.cash.advance.loan.app",
+      "title": "Instant Cash Advance Loan App",
+      "developer": "Fast Online Loans",
+      "installs": "1,000,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.instant.cash.advance.loan.app"
+    },
+    {
+      "storeRank": 72,
+      "pkg": "com.loanimpulse.cash.advance",
+      "title": "Cash Advance – Quick Borrow",
+      "developer": "TIMECORE Studio",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=com.loanimpulse.cash.advance"
+    },
+    {
+      "storeRank": 85,
+      "pkg": "instant.cash.now.quick.loan.app",
+      "title": "PovaLoan: Instant Cash Advance",
+      "developer": "Bilid",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=instant.cash.now.quick.loan.app"
+    },
+    {
+      "storeRank": 97,
+      "pkg": "cash.advance.now.instant.money.app",
+      "title": "Instant Loans for Bad Credit",
+      "developer": "SMT-Group",
+      "installs": "100,000+",
+      "url": "https://play.google.com/store/apps/details?id=cash.advance.now.instant.money.app"
+    }
+  ],
+  "error": ""
+}

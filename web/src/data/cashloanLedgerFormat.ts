@@ -371,7 +371,23 @@ export function fxLine(name) {
   return FX_LINE;
 }
 
-export { moneyFx, englishizeProse, disbursementFigure };
+export {
+  moneyFx,
+  englishizeProse,
+  disbursementFigure,
+  INR_PER_USD,
+  IDR_PER_USD,
+  USD_PER_EUR,
+  PHP_PER_USD,
+  CNY_PER_USD,
+  THB_PER_USD,
+  BRL_PER_USD,
+  VND_PER_USD,
+  PKR_PER_USD,
+  KRW_PER_USD,
+  EGP_PER_USD,
+  FX,
+};
 
 function englishizeProse(text) {
   const money = annotateFx(String(text || "")).replace(/(\d[\d,.]*)\s*(万亿印尼盾|十亿印尼盾|百万印尼盾|十亿美元|千万卢比|百万令吉|百万美元|百万欧元|亿元人民币|亿美元|亿令吉|亿卢比|万美元|万令吉|万卢比|万欧元)/g, (_, figure, unit) => {

@@ -1,6 +1,6 @@
 /**
- * 标的总览读 Doc_related/现金贷 的 84 国台账。
- * 版式、字体和粗体对齐那一页；颜色用当前主题。
+ * 标的总览读本仓库 84国消费信贷排名.xlsx 导出的台账。
+ * 版式、字体和粗体对齐现金贷页；颜色用当前主题。
  */
 import { useEffect, useState, type CSSProperties } from "react";
 import raw from "./data/cashloanLedger.json";
@@ -372,6 +372,7 @@ function FocusTables({
           </table>
         </div>
       </section>
+      <WechatHolders country={country} />
       {finance && finance.rows.length ? (
         <section className="block">
           <h3>融资公司自己披露的应收</h3>
@@ -415,6 +416,70 @@ function FocusTables({
         </section>
       ) : null}
     </>
+  );
+}
+
+function wechatSection(country: CashloanLedgerCountry): LedgerSection | undefined {
+  return country.sections.find((section) => (section.title || "").startsWith("公众号股东"));
+}
+
+function wechatMatchesApp(row: LedgerRow, app: string): boolean {
+  if (!app) return false;
+  const short = (row.cells["应用"] || "").trim();
+  const where = row.cells["表内名称"] || "";
+  if (where.includes(app)) return true;
+  return Boolean(short) && (app === short || app.startsWith(short));
+}
+
+function WechatHolders({
+  country,
+  apps,
+}: {
+  country: CashloanLedgerCountry;
+  apps?: string[];
+}) {
+  const section = wechatSection(country);
+  const rows = (section?.rows ?? []).filter((row) => !apps || apps.some((app) => wechatMatchesApp(row, app)));
+  if (!section || !rows.length) return null;
+  return (
+    <section className="block">
+      <h3>公众号股东</h3>
+      <p className="meta">不参与名次。只记文章写出的集团，不改上面已经写下的股东。</p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>应用</th>
+              <th>公众号股东</th>
+              <th>链接</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, index) => {
+              const href = row.links["链接"] || ((row.cells["链接"] || "").startsWith("http") ? row.cells["链接"] : "");
+              return (
+                <tr key={`${row.cells["应用"]}-${index}`}>
+                  <td>
+                    {row.cells["应用"] || "—"}
+                    {row.cells["口径"] ? <span className="fine">{row.cells["口径"]}</span> : null}
+                  </td>
+                  <td>{row.cells["公众号股东"] || "—"}</td>
+                  <td>
+                    {href ? (
+                      <a href={href} target="_blank" rel="noreferrer">
+                        打开文章
+                      </a>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
@@ -1156,6 +1221,10 @@ function EntityPage({ country, entity }: { country: CashloanLedgerCountry; entit
           <p>这次没有打开到股东名册。</p>
         )}
       </section>
+      <WechatHolders
+        country={country}
+        apps={[...mine, ...instRows].map((row) => row.cells["应用"] || "").filter(Boolean)}
+      />
       {mine.length ? (
         <section className="block">
           <h3>应用商店里的应用</h3>

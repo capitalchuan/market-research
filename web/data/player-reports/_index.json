@@ -1,0 +1,692 @@
+[
+  {
+    "name": "三菱日联（MUFG）",
+    "slug": "mufg",
+    "file": "2026-12-22-mufg.md"
+  },
+  {
+    "name": "信也科技",
+    "slug": "xinye",
+    "file": "2026-12-22-xinye.md"
+  },
+  {
+    "name": "InVenture Capital Corporation",
+    "slug": "inventure-capital-corporation",
+    "file": "2026-12-22-inventure-capital-corporation.md"
+  },
+  {
+    "name": "Tilt Finance, Inc.",
+    "slug": "tilt-finance-inc",
+    "file": "2026-12-22-tilt-finance-inc.md"
+  },
+  {
+    "name": "Breeze Ventures Holding W.L.L.",
+    "slug": "breeze-ventures-holding-w-l-l",
+    "file": "2026-12-22-breeze-ventures-holding-w-l-l.md"
+  },
+  {
+    "name": "Kredivo Group",
+    "slug": "fpl-capital-pte-ltd",
+    "file": "2026-12-22-fpl-capital-pte-ltd.md"
+  },
+  {
+    "name": "KN Group",
+    "slug": "kn-group",
+    "file": "2026-12-22-kn-group.md"
+  },
+  {
+    "name": "Aplaz, S.A. de C.V.",
+    "slug": "aplaz-s-a-de-c-v",
+    "file": "2026-12-22-aplaz-s-a-de-c-v.md"
+  },
+  {
+    "name": "Stitch Money Proprietary Limited",
+    "slug": "stitch-money-proprietary-limited",
+    "file": "2026-12-22-stitch-money-proprietary-limited.md"
+  },
+  {
+    "name": "Robocash PTE LTD",
+    "slug": "robocash-pte-ltd",
+    "file": "2026-12-22-robocash-pte-ltd.md"
+  },
+  {
+    "name": "瓴岳科技",
+    "slug": "lingyue",
+    "file": "2026-12-22-lingyue.md"
+  },
+  {
+    "name": "SCB X Public Company Limited",
+    "slug": "scb-x-public-company-limited",
+    "file": "2026-12-22-scb-x-public-company-limited.md"
+  },
+  {
+    "name": "AS Sun Finance Group",
+    "slug": "as-sun-finance-group",
+    "file": "2026-12-22-as-sun-finance-group.md"
+  },
+  {
+    "name": "Fingular",
+    "slug": "fingular",
+    "file": "2026-12-22-fingular.md"
+  },
+  {
+    "name": "嘉银",
+    "slug": "jiayin",
+    "file": "2026-12-22-jiayin.md"
+  },
+  {
+    "name": "Kennedy Muthonge Mwongela",
+    "slug": "kennedy-muthonge-mwongela",
+    "file": "2026-12-22-kennedy-muthonge-mwongela.md"
+  },
+  {
+    "name": "Prsshiv",
+    "slug": "prsshiv",
+    "file": "2026-12-22-prsshiv.md"
+  },
+  {
+    "name": "Wakanda Network Limited",
+    "slug": "wakanda-network-limited",
+    "file": "2026-12-22-wakanda-network-limited.md"
+  },
+  {
+    "name": "\"MINDSETTERS\" MAS'ULIYATI CHEKLANGAN JAMIYAT",
+    "slug": "mindsetters-mas-uliyati-cheklangan-jamiyat",
+    "file": "2026-12-22-mindsetters-mas-uliyati-cheklangan-jamiyat.md"
+  },
+  {
+    "name": "\"TECHNO FUTURE TRADE\" MAS'ULIYATI CHEKLANGAN JAMIYAT",
+    "slug": "techno-future-trade-mas-uliyati-cheklangan-jamiyat",
+    "file": "2026-12-22-techno-future-trade-mas-uliyati-cheklangan-jamiyat.md"
+  },
+  {
+    "name": "AEON Financial Service",
+    "slug": "aeon-financial-service",
+    "file": "2026-12-22-aeon-financial-service.md"
+  },
+  {
+    "name": "Alif Capital Holdings Limited",
+    "slug": "alif-capital-holdings-limited",
+    "file": "2026-12-22-alif-capital-holdings-limited.md"
+  },
+  {
+    "name": "Abu Dhabi Islamic Bank – Egypt S.A.E.",
+    "slug": "abu-dhabi-islamic-bank-egypt-s-a-e",
+    "file": "2026-12-22-abu-dhabi-islamic-bank-egypt-s-a-e.md"
+  },
+  {
+    "name": "Adeniran Adekunle Oluwatoyosi",
+    "slug": "adeniran-adekunle-oluwatoyosi",
+    "file": "2026-12-22-adeniran-adekunle-oluwatoyosi.md"
+  },
+  {
+    "name": "Afinit",
+    "slug": "afinit",
+    "file": "2026-12-22-afinit.md"
+  },
+  {
+    "name": "Aida Sari",
+    "slug": "aida-sari",
+    "file": "2026-12-22-aida-sari.md"
+  },
+  {
+    "name": "Ain-Ivar Tupp",
+    "slug": "ain-ivar-tupp",
+    "file": "2026-12-22-ain-ivar-tupp.md"
+  },
+  {
+    "name": "Asiasens Investment Holding Pte. Ltd.",
+    "slug": "asiasens-investment-holding-pte-ltd",
+    "file": "2026-12-22-asiasens-investment-holding-pte-ltd.md"
+  },
+  {
+    "name": "Aventus Capital Nigeria Limited",
+    "slug": "aventus-capital-nigeria-limited",
+    "file": "2026-12-22-aventus-capital-nigeria-limited.md"
+  },
+  {
+    "name": "BRAFINTECH HOLDINGS, LLC",
+    "slug": "brafintech-holdings-llc",
+    "file": "2026-12-22-brafintech-holdings-llc.md"
+  },
+  {
+    "name": "BT Holding",
+    "slug": "bt-holding",
+    "file": "2026-12-22-bt-holding.md"
+  },
+  {
+    "name": "Bajaj Finserv",
+    "slug": "bajaj-finserv",
+    "file": "2026-12-22-bajaj-finserv.md"
+  },
+  {
+    "name": "Banco BTG Pactual",
+    "slug": "banco-btg-pactual",
+    "file": "2026-12-22-banco-btg-pactual.md"
+  },
+  {
+    "name": "Beltone Holding Company S.A.E.",
+    "slug": "beltone-holding-company-s-a-e",
+    "file": "2026-12-22-beltone-holding-company-s-a-e.md"
+  },
+  {
+    "name": "Branch International Inc.",
+    "slug": "branch-international",
+    "file": "2026-12-22-branch-international.md"
+  },
+  {
+    "name": "Capfront Technologies",
+    "slug": "capfront-technologies",
+    "file": "2026-12-22-capfront-technologies.md"
+  },
+  {
+    "name": "Clever Holding Limited",
+    "slug": "clever-holding-limited",
+    "file": "2026-12-22-clever-holding-limited.md"
+  },
+  {
+    "name": "Công ty Cổ phần Đầu tư F88",
+    "slug": "f88",
+    "file": "2026-12-22-f88.md"
+  },
+  {
+    "name": "DAVID SADAN DAMASCENO VIANA",
+    "slug": "david-sadan-damasceno-viana",
+    "file": "2026-12-22-david-sadan-damasceno-viana.md"
+  },
+  {
+    "name": "Prosus N.V.",
+    "slug": "despegar-com-corp",
+    "file": "2026-12-22-despegar-com-corp.md"
+  },
+  {
+    "name": "EFG Holding Company",
+    "slug": "efg-holding-company",
+    "file": "2026-12-22-efg-holding-company.md"
+  },
+  {
+    "name": "Erim Eroglu",
+    "slug": "erim-eroglu",
+    "file": "2026-12-22-erim-eroglu.md"
+  },
+  {
+    "name": "Eugene Erwin",
+    "slug": "eugene-erwin",
+    "file": "2026-12-22-eugene-erwin.md"
+  },
+  {
+    "name": "FARES ELSAKA",
+    "slug": "fares-elsaka",
+    "file": "2026-12-22-fares-elsaka.md"
+  },
+  {
+    "name": "FEAT FACTORY LTD",
+    "slug": "feat-factory-ltd",
+    "file": "2026-12-22-feat-factory-ltd.md"
+  },
+  {
+    "name": "Facio LLC",
+    "slug": "facio-llc",
+    "file": "2026-12-22-facio-llc.md"
+  },
+  {
+    "name": "FeverTree Finance",
+    "slug": "fevertree-finance",
+    "file": "2026-12-22-fevertree-finance.md"
+  },
+  {
+    "name": "Finture Pte. Ltd.",
+    "slug": "finture-pte-ltd",
+    "file": "2026-12-22-finture-pte-ltd.md"
+  },
+  {
+    "name": "Firestorm - Sea PTE LTD",
+    "slug": "firestorm-sea-pte-ltd",
+    "file": "2026-12-22-firestorm-sea-pte-ltd.md"
+  },
+  {
+    "name": "GB Corp (S.A.E.)",
+    "slug": "gb-corp-s-a-e",
+    "file": "2026-12-22-gb-corp-s-a-e.md"
+  },
+  {
+    "name": "GB-IX Growth Fund Investment Limited Partnership",
+    "slug": "gb-ix-growth-fund-investment-limited-partnership",
+    "file": "2026-12-22-gb-ix-growth-fund-investment-limited-partnership.md"
+  },
+  {
+    "name": "GIBBOR PARTICIPACOES S.A.",
+    "slug": "gibbor-participacoes-s-a",
+    "file": "2026-12-22-gibbor-participacoes-s-a.md"
+  },
+  {
+    "name": "Georg Steiger、Huyen Nguyen、Ritche Weekun",
+    "slug": "georg-steiger-huyen-nguyen-ritche-weekun",
+    "file": "2026-12-22-georg-steiger-huyen-nguyen-ritche-weekun.md"
+  },
+  {
+    "name": "Go Yoong Chang、Kee Wee Chong",
+    "slug": "go-yoong-chang-kee-wee-chong",
+    "file": "2026-12-22-go-yoong-chang-kee-wee-chong.md"
+  },
+  {
+    "name": "Grupo Coppel",
+    "slug": "grupo-coppel",
+    "file": "2026-12-22-grupo-coppel.md"
+  },
+  {
+    "name": "Grupo Empresarial F.Cube, S.A. de C.V.",
+    "slug": "grupo-empresarial-f-cube-s-a-de-c-v",
+    "file": "2026-12-22-grupo-empresarial-f-cube-s-a-de-c-v.md"
+  },
+  {
+    "name": "PPF Group a.s.",
+    "slug": "home-credit-n-v",
+    "file": "2026-12-22-home-credit-n-v.md"
+  },
+  {
+    "name": "Hussain Alnezir",
+    "slug": "hussain-alnezir",
+    "file": "2026-12-22-hussain-alnezir.md"
+  },
+  {
+    "name": "Jovelyn Barrina",
+    "slug": "jovelyn-barrina",
+    "file": "2026-12-22-jovelyn-barrina.md"
+  },
+  {
+    "name": "Jun Zhang",
+    "slug": "jun-zhang",
+    "file": "2026-12-22-jun-zhang.md"
+  },
+  {
+    "name": "KENNETH KIPNGETICH NGENO",
+    "slug": "kenneth-kipngetich-ngeno",
+    "file": "2026-12-22-kenneth-kipngetich-ngeno.md"
+  },
+  {
+    "name": "Kawan Lama",
+    "slug": "kawan-lama",
+    "file": "2026-12-22-kawan-lama.md"
+  },
+  {
+    "name": "Klar Holdings Limited",
+    "slug": "klar-holdings-limited",
+    "file": "2026-12-22-klar-holdings-limited.md"
+  },
+  {
+    "name": "Kuai Kuai Belt And Road Holdings PTE. LTD",
+    "slug": "kuai-kuai-belt-and-road-holdings-pte-ltd",
+    "file": "2026-12-22-kuai-kuai-belt-and-road-holdings-pte-ltd.md"
+  },
+  {
+    "name": "Lighting Pioneer Technology (SMC-Private) Limited",
+    "slug": "lighting-pioneer-technology-smc-private-limited",
+    "file": "2026-12-22-lighting-pioneer-technology-smc-private-limited.md"
+  },
+  {
+    "name": "M-KOPA Holdings Limited",
+    "slug": "m-kopa-holdings-limited",
+    "file": "2026-12-22-m-kopa-holdings-limited.md"
+  },
+  {
+    "name": "MD. Abdullah Al Shahariar Kabir",
+    "slug": "md-abdullah-al-shahariar-kabir",
+    "file": "2026-12-22-md-abdullah-al-shahariar-kabir.md"
+  },
+  {
+    "name": "MNT Investments B.V.",
+    "slug": "mnt-investments-b-v",
+    "file": "2026-12-22-mnt-investments-b-v.md"
+  },
+  {
+    "name": "Matīss Ansviesulis、Dāvis Barons",
+    "slug": "mat-ss-ansviesulis-d-vis-barons",
+    "file": "2026-12-22-mat-ss-ansviesulis-d-vis-barons.md"
+  },
+  {
+    "name": "Migros Ticaret A.Ş.",
+    "slug": "migros-ticaret-a",
+    "file": "2026-12-22-migros-ticaret-a.md"
+  },
+  {
+    "name": "Muninova Holdings Inc.",
+    "slug": "muninova-holdings-inc",
+    "file": "2026-12-22-muninova-holdings-inc.md"
+  },
+  {
+    "name": "NUR HASAN ARIFIEN",
+    "slug": "nur-hasan-arifien",
+    "file": "2026-12-22-nur-hasan-arifien.md"
+  },
+  {
+    "name": "Ngân hàng TMCP Hàng Hải Việt Nam",
+    "slug": "msb-vietnam",
+    "file": "2026-12-22-msb-vietnam.md"
+  },
+  {
+    "name": "Ngân hàng Thương mại Cổ phần Việt Nam Thịnh Vượng",
+    "slug": "vpbank",
+    "file": "2026-12-22-vpbank.md"
+  },
+  {
+    "name": "OPay Limited",
+    "slug": "opay-limited",
+    "file": "2026-12-22-opay-limited.md"
+  },
+  {
+    "name": "Ooi Chuan Hock",
+    "slug": "ooi-chuan-hock",
+    "file": "2026-12-22-ooi-chuan-hock.md"
+  },
+  {
+    "name": "Oromia Agricultural Cooperatives Farmers Federation",
+    "slug": "oromia-agricultural-cooperatives-farmers-federation",
+    "file": "2026-12-22-oromia-agricultural-cooperatives-farmers-federation.md"
+  },
+  {
+    "name": "PAGALEVE HOLDING FINANCEIRA LTDA.",
+    "slug": "pagaleve-holding-financeira-ltda",
+    "file": "2026-12-22-pagaleve-holding-financeira-ltda.md"
+  },
+  {
+    "name": "PT Arthatama Nusa Sejahtera",
+    "slug": "pt-arthatama-nusa-sejahtera",
+    "file": "2026-12-22-pt-arthatama-nusa-sejahtera.md"
+  },
+  {
+    "name": "PT Dwi Cermat Indonesia",
+    "slug": "pt-dwi-cermat-indonesia",
+    "file": "2026-12-22-pt-dwi-cermat-indonesia.md"
+  },
+  {
+    "name": "Powerup Latam Holdings, Inc.",
+    "slug": "powerup-latam-holdings-inc",
+    "file": "2026-12-22-powerup-latam-holdings-inc.md"
+  },
+  {
+    "name": "Predictus SAS",
+    "slug": "predictus-sas",
+    "file": "2026-12-22-predictus-sas.md"
+  },
+  {
+    "name": "Puncak Semangat",
+    "slug": "puncak-semangat",
+    "file": "2026-12-22-puncak-semangat.md"
+  },
+  {
+    "name": "Quark International Holdings PTE Ltd.",
+    "slug": "quark-international-holdings-pte-ltd",
+    "file": "2026-12-22-quark-international-holdings-pte-ltd.md"
+  },
+  {
+    "name": "Raya Holding Company for Financial Investments (S.A.E.)",
+    "slug": "raya-holding-company-for-financial-investments-s-a-e",
+    "file": "2026-12-22-raya-holding-company-for-financial-investments-s-a-e.md"
+  },
+  {
+    "name": "Rico Rustombi",
+    "slug": "rico-rustombi",
+    "file": "2026-12-22-rico-rustombi.md"
+  },
+  {
+    "name": "SMBC Consumer Finance Co., Ltd.",
+    "slug": "smbc-consumer-finance-co-ltd",
+    "file": "2026-12-22-smbc-consumer-finance-co-ltd.md"
+  },
+  {
+    "name": "Saliu Alimot Omobolanle",
+    "slug": "saliu-alimot-omobolanle",
+    "file": "2026-12-22-saliu-alimot-omobolanle.md"
+  },
+  {
+    "name": "Shinhan Card Co., Ltd.",
+    "slug": "shinhan-card-co-ltd",
+    "file": "2026-12-22-shinhan-card-co-ltd.md"
+  },
+  {
+    "name": "Space Crew Asia",
+    "slug": "space-crew-asia",
+    "file": "2026-12-22-space-crew-asia.md"
+  },
+  {
+    "name": "Kueski, S.A.P.I. de C.V., SOFOM, E.N.R.",
+    "slug": "stepstone-group",
+    "file": "2026-12-22-stepstone-group.md"
+  },
+  {
+    "name": "Sushanth Sugumaran",
+    "slug": "sushanth-sugumaran",
+    "file": "2026-12-22-sushanth-sugumaran.md"
+  },
+  {
+    "name": "Tomi Al Azim",
+    "slug": "tomi-al-azim",
+    "file": "2026-12-22-tomi-al-azim.md"
+  },
+  {
+    "name": "UAB \"DN Invest\" LLC",
+    "slug": "uab-dn-invest-llc",
+    "file": "2026-12-22-uab-dn-invest-llc.md"
+  },
+  {
+    "name": "Vartis Platforms",
+    "slug": "vartis-platforms",
+    "file": "2026-12-22-vartis-platforms.md"
+  },
+  {
+    "name": "WILLIAM J JONES",
+    "slug": "william-j-jones",
+    "file": "2026-12-22-william-j-jones.md"
+  },
+  {
+    "name": "Weaver Fintech Ltd",
+    "slug": "weaver-nest-pcc",
+    "file": "2026-12-22-weaver-nest-pcc.md"
+  },
+  {
+    "name": "Baubap, S.A.P.I. de C.V.",
+    "slug": "y-combinator",
+    "file": "2026-12-22-y-combinator.md"
+  },
+  {
+    "name": "Yinshan Tech Group",
+    "slug": "yinshan-tech-group",
+    "file": "2026-12-22-yinshan-tech-group.md"
+  },
+  {
+    "name": "ZIPPI LLC",
+    "slug": "zippi-llc",
+    "file": "2026-12-22-zippi-llc.md"
+  },
+  {
+    "name": "nurmuxamedov zakir gayratovich",
+    "slug": "nurmuxamedov-zakir-gayratovich",
+    "file": "2026-12-22-nurmuxamedov-zakir-gayratovich.md"
+  },
+  {
+    "name": "nursema",
+    "slug": "nursema",
+    "file": "2026-12-22-nursema.md"
+  },
+  {
+    "name": "thomaasT",
+    "slug": "thomaast",
+    "file": "2026-12-22-thomaast.md"
+  },
+  {
+    "name": "إجيبشان جلف القابضة للاستثمارات المالية",
+    "slug": "egyptian-gulf",
+    "file": "2026-12-22-egyptian-gulf.md"
+  },
+  {
+    "name": "بنك مصر",
+    "slug": "banque-misr",
+    "file": "2026-12-22-banque-misr.md"
+  },
+  {
+    "name": "ميدبنك ش.م.م",
+    "slug": "midbank",
+    "file": "2026-12-22-midbank.md"
+  },
+  {
+    "name": "ธิดารัตน์ ธนภานนท์",
+    "slug": "thidarat",
+    "file": "2026-12-22-thidarat.md"
+  },
+  {
+    "name": "บริษัท ซิงเกอร์ประเทศไทย จำกัด (มหาชน)",
+    "slug": "singer-thailand",
+    "file": "2026-12-22-singer-thailand.md"
+  },
+  {
+    "name": "㈜롯데파이낸셜",
+    "slug": "lotte-financial",
+    "file": "2026-12-22-lotte-financial.md"
+  },
+  {
+    "name": "传易互联",
+    "slug": "chuanyi",
+    "file": "2026-12-22-chuanyi.md"
+  },
+  {
+    "name": "信飞科技",
+    "slug": "xinfei",
+    "file": "2026-12-22-xinfei.md"
+  },
+  {
+    "name": "印闪科技",
+    "slug": "yinshan",
+    "file": "2026-12-22-yinshan.md"
+  },
+  {
+    "name": "昆仑万维",
+    "slug": "kunlun",
+    "file": "2026-12-22-kunlun.md"
+  },
+  {
+    "name": "滴滴金融",
+    "slug": "didi",
+    "file": "2026-12-22-didi.md"
+  },
+  {
+    "name": "鄧栢濠",
+    "slug": "deng-baihao",
+    "file": "2026-12-22-deng-baihao.md"
+  },
+  {
+    "name": "领创集团",
+    "slug": "lingchuang",
+    "file": "2026-12-22-lingchuang.md"
+  },
+  {
+    "name": "Mocasa Holding Ltd",
+    "slug": "mocasa-holding-ltd",
+    "file": "2026-12-23-mocasa-holding-ltd.md"
+  },
+  {
+    "name": "YENEPOYA MOHAMMED FARHAD",
+    "slug": "yenepoya-mohammed-farhad",
+    "file": "2026-12-23-yenepoya-mohammed-farhad.md"
+  },
+  {
+    "name": "Hadoop Fintech (Hong Kong) Limited",
+    "slug": "hadoop-fintech-hong-kong-limited",
+    "file": "2026-12-23-hadoop-fintech-hong-kong-limited.md"
+  },
+  {
+    "name": "Even",
+    "slug": "even",
+    "file": "2026-12-23-even.md"
+  },
+  {
+    "name": "Santo Venture Capital",
+    "slug": "santo-venture-capital",
+    "file": "2026-12-23-santo-venture-capital.md"
+  },
+  {
+    "name": "ELISABETH HELENE DIOUF",
+    "slug": "elisabeth-helene-diouf",
+    "file": "2026-12-23-elisabeth-helene-diouf.md"
+  },
+  {
+    "name": "CHEN CHENGZHAO",
+    "slug": "chen-chengzhao",
+    "file": "2026-12-23-chen-chengzhao.md"
+  },
+  {
+    "name": "Tn. Liu Yi",
+    "slug": "tn-liu-yi",
+    "file": "2026-12-23-tn-liu-yi.md"
+  },
+  {
+    "name": "Hui Yik Seong、Lim Soon Tak",
+    "slug": "hui-yik-seong-lim-soon-tak",
+    "file": "2026-12-23-hui-yik-seong-lim-soon-tak.md"
+  },
+  {
+    "name": "Julo Holdings Pte. Ltd.",
+    "slug": "julo-holdings-pte-ltd",
+    "file": "2026-12-23-julo-holdings-pte-ltd.md"
+  },
+  {
+    "name": "PROZINO E-COMMERCE PRIVATE LIMITED",
+    "slug": "prozino-e-commerce-private-limited",
+    "file": "2026-12-23-prozino-e-commerce-private-limited.md"
+  },
+  {
+    "name": "CIL",
+    "slug": "cil",
+    "file": "2026-12-23-cil.md"
+  },
+  {
+    "name": "Muthoot Pappachan Group",
+    "slug": "muthoot-pappachan-group",
+    "file": "2026-12-23-muthoot-pappachan-group.md"
+  },
+  {
+    "name": "Abadi AI Technology Pte Ltd",
+    "slug": "abadi-ai-technology-pte-ltd",
+    "file": "2026-12-23-abadi-ai-technology-pte-ltd.md"
+  },
+  {
+    "name": "Hero Group",
+    "slug": "hero-group",
+    "file": "2026-12-23-hero-group.md"
+  },
+  {
+    "name": "Sino Ronhui New Material Co., Limited",
+    "slug": "sino-ronhui-new-material-co-limited",
+    "file": "2026-12-23-sino-ronhui-new-material-co-limited.md"
+  },
+  {
+    "name": "PT Indo Empower Ocean",
+    "slug": "pt-indo-empower-ocean",
+    "file": "2026-12-23-pt-indo-empower-ocean.md"
+  },
+  {
+    "name": "SMART BRIGHT TECHNOLOGY PTE. LTD.",
+    "slug": "smart-bright-technology-pte-ltd",
+    "file": "2026-12-23-smart-bright-technology-pte-ltd.md"
+  },
+  {
+    "name": "PT.Alfa Software Technology",
+    "slug": "pt-alfa-software-technology",
+    "file": "2026-12-23-pt-alfa-software-technology.md"
+  },
+  {
+    "name": "HANA MOTORS LIMITED",
+    "slug": "hana-motors-limited",
+    "file": "2026-12-23-hana-motors-limited.md"
+  },
+  {
+    "name": "AIFIN PTE LTD",
+    "slug": "aifin-pte-ltd",
+    "file": "2026-12-23-aifin-pte-ltd.md"
+  },
+  {
+    "name": "PRIMA FINTECH (PHILIPPINES) LENDING Corporation",
+    "slug": "prima-fintech-philippines-lending-corporation",
+    "file": "2026-12-23-prima-fintech-philippines-lending-corporation.md"
+  }
+]

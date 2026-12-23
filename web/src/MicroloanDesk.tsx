@@ -11,6 +11,14 @@ import { countryLabel, translate, useLocale, type Lang } from "./locale";
 import { en } from "./enSurface";
 import { CashloanLedgerView, type LedgerJump } from "./CashloanLedger";
 import { ShareholderOverview } from "./ShareholderOverview";
+import { ListedCompanies } from "./ListedCompanies";
+import { ShareholderCommon } from "./ShareholderCommon";
+import { BankPartners } from "./BankPartners";
+import { PlayerReportView } from "./PlayerReportView";
+import { playerReportHash, readPlayerSlugFromHash } from "./data/playerReports";
+import { listedHash, readListedFromHash } from "./data/listedCompanies";
+import { readShareholdersFromHash, shareholdersHash } from "./data/shareholderCommon";
+import { banksHash, readBanksFromHash } from "./data/bankPartners";
 import { cashloanMacroScoreDetail, scoreCashloanMacro } from "./data/cashloanMacroScore";
 import { COUNTRY_MACRO } from "./data/countryMacro";
 import { COUNTRY_LABEL_ZH, NBFC_STATS } from "./data/nbfcCountryStats";
@@ -77,14 +85,62 @@ function MicroloanDeskBody() {
   const canSeeInvested = useCanViewInvested();
   const [, setSession] = useCanvasState("authSession1", "");
   const [, setEmail] = useCanvasState("claimEmail1", "");
-  const [step, setStep] = useState<Step>("size");
+  const [step, setStep] = useState<Step>(() =>
+    readPlayerSlugFromHash() || readListedFromHash() || readShareholdersFromHash() || readBanksFromHash()
+      ? "holders"
+      : "size",
+  );
   const [country, setCountry] = useState<string | null>(() => readCountryCodeFromHash());
   const [ledgerJump, setLedgerJump] = useState<LedgerJump | null>(null);
   const [producerId, setProducerId] = useState<string | null>(null);
   const [macroCode, setMacroCode] = useState<string | null>(() => readCountryCodeFromHash());
+  const [playerSlug, setPlayerSlug] = useState<string | null>(() => readPlayerSlugFromHash());
+  const [listedOpen, setListedOpen] = useState(() => readListedFromHash());
+  const [shareholdersOpen, setShareholdersOpen] = useState(() => readShareholdersFromHash());
+  const [banksOpen, setBanksOpen] = useState(() => readBanksFromHash());
+  const [reportFrom, setReportFrom] = useState<"players" | "shareholders" | "banks">("players");
+
+  const holdersHashOpen = () =>
+    Boolean(readPlayerSlugFromHash() || readListedFromHash() || readShareholdersFromHash() || readBanksFromHash());
+  const clearHoldersHash = () => {
+    if (holdersHashOpen()) {
+      history.pushState(null, "", window.location.pathname + window.location.search);
+    }
+  };
 
   useEffect(() => {
     const apply = () => {
+      const slug = readPlayerSlugFromHash();
+      if (slug) {
+        setPlayerSlug(slug);
+        setListedOpen(false);
+        setShareholdersOpen(false);
+        setBanksOpen(false);
+        setStep("holders");
+        return;
+      }
+      setPlayerSlug(null);
+      if (readListedFromHash()) {
+        setListedOpen(true);
+        setShareholdersOpen(false);
+        setBanksOpen(false);
+        setStep("holders");
+        return;
+      }
+      setListedOpen(false);
+      if (readShareholdersFromHash()) {
+        setShareholdersOpen(true);
+        setBanksOpen(false);
+        setStep("holders");
+        return;
+      }
+      setShareholdersOpen(false);
+      if (readBanksFromHash()) {
+        setBanksOpen(true);
+        setStep("holders");
+        return;
+      }
+      setBanksOpen(false);
       const code = readCountryCodeFromHash();
       setMacroCode((prev) => (prev === code ? prev : code));
       if (code) setCountry(code);
@@ -169,7 +225,12 @@ function MicroloanDeskBody() {
             active={step === "size"}
             onClick={() => {
               setLedgerJump(null);
+              setPlayerSlug(null);
+              setListedOpen(false);
+              setShareholdersOpen(false);
+              setBanksOpen(false);
               setStep("size");
+              clearHoldersHash();
             }}
           />
           <ScreenSegChip
@@ -177,7 +238,12 @@ function MicroloanDeskBody() {
             active={step === "screen"}
             onClick={() => {
               setLedgerJump(null);
+              setPlayerSlug(null);
+              setListedOpen(false);
+              setShareholdersOpen(false);
+              setBanksOpen(false);
               openScreen();
+              clearHoldersHash();
             }}
           />
           <ScreenSegChip
@@ -185,7 +251,12 @@ function MicroloanDeskBody() {
             active={step === "holders"}
             onClick={() => {
               setLedgerJump(null);
+              setPlayerSlug(null);
+              setListedOpen(false);
+              setShareholdersOpen(false);
+              setBanksOpen(false);
               setStep("holders");
+              clearHoldersHash();
             }}
           />
           <ScreenSegChip
@@ -193,7 +264,12 @@ function MicroloanDeskBody() {
             active={step === "book"}
             onClick={() => {
               setLedgerJump(null);
+              setPlayerSlug(null);
+              setListedOpen(false);
+              setShareholdersOpen(false);
+              setBanksOpen(false);
               setStep("book");
+              clearHoldersHash();
             }}
           />
         </ScreenSegTrack>
@@ -263,18 +339,133 @@ function MicroloanDeskBody() {
       ) : null}
 
       {step === "holders" ? (
-        <ShareholderOverview
-          onCountry={(code) => {
-            setLedgerJump(null);
-            setCountry(code);
-            setStep("screen");
-          }}
-          onApp={(code, entity) => {
-            setCountry(code);
-            setLedgerJump({ code, entity, token: Date.now() });
-            setStep("screen");
-          }}
-        />
+        listedOpen ? (
+          <ListedCompanies
+            onBack={() => {
+              setListedOpen(false);
+              clearHoldersHash();
+            }}
+            onShareholders={() => {
+              setListedOpen(false);
+              setShareholdersOpen(true);
+              const next = shareholdersHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onBanks={() => {
+              setListedOpen(false);
+              setBanksOpen(true);
+              const next = banksHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+          />
+        ) : playerSlug ? (
+          <PlayerReportView
+            slug={playerSlug}
+            backLabel={reportFrom === "shareholders" ? "返回股东" : reportFrom === "banks" ? "返回银行" : "返回玩家总览"}
+            onBack={() => {
+              setPlayerSlug(null);
+              if (reportFrom === "shareholders") {
+                setShareholdersOpen(true);
+                const next = shareholdersHash();
+                if (window.location.hash !== next) window.location.hash = next;
+                return;
+              }
+              if (reportFrom === "banks") {
+                setBanksOpen(true);
+                const next = banksHash();
+                if (window.location.hash !== next) window.location.hash = next;
+                return;
+              }
+              clearHoldersHash();
+            }}
+          />
+        ) : shareholdersOpen ? (
+          <ShareholderCommon
+            onPlayers={() => {
+              setShareholdersOpen(false);
+              clearHoldersHash();
+            }}
+            onListed={() => {
+              setShareholdersOpen(false);
+              setListedOpen(true);
+              const next = listedHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onBanks={() => {
+              setShareholdersOpen(false);
+              setBanksOpen(true);
+              const next = banksHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onReport={(slug) => {
+              setReportFrom("shareholders");
+              setShareholdersOpen(false);
+              setPlayerSlug(slug);
+              const next = playerReportHash(slug);
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+          />
+        ) : banksOpen ? (
+          <BankPartners
+            onPlayers={() => {
+              setBanksOpen(false);
+              clearHoldersHash();
+            }}
+            onListed={() => {
+              setBanksOpen(false);
+              setListedOpen(true);
+              const next = listedHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onShareholders={() => {
+              setBanksOpen(false);
+              setShareholdersOpen(true);
+              const next = shareholdersHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onReport={(slug) => {
+              setReportFrom("banks");
+              setBanksOpen(false);
+              setPlayerSlug(slug);
+              const next = playerReportHash(slug);
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+          />
+        ) : (
+          <ShareholderOverview
+            onCountry={(code) => {
+              setLedgerJump(null);
+              setCountry(code);
+              setStep("screen");
+            }}
+            onApp={(code, entity) => {
+              setCountry(code);
+              setLedgerJump({ code, entity, token: Date.now() });
+              setStep("screen");
+            }}
+            onReport={(slug) => {
+              setReportFrom("players");
+              setPlayerSlug(slug);
+              const next = playerReportHash(slug);
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onListed={() => {
+              setListedOpen(true);
+              const next = listedHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onShareholders={() => {
+              setShareholdersOpen(true);
+              const next = shareholdersHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+            onBanks={() => {
+              setBanksOpen(true);
+              const next = banksHash();
+              if (window.location.hash !== next) window.location.hash = next;
+            }}
+          />
+        )
       ) : null}
 
       {step === "book" ? (
@@ -301,6 +492,11 @@ function formatCatalogScore(n: number | null): string {
 function formatCatalogCoverage(n: number | null): string {
   if (n == null) return "—";
   return `${Math.round(n)}%`;
+}
+
+function formatCatalogLoan(loanBn: number): string {
+  if (!(loanBn > 0)) return "—";
+  return formatUsdCompact(loanBn * 1e9);
 }
 
 /** 规则表缺失处理：覆盖 ≥80 绿，60–79.99 黄，<60 红。缺项不着色。 */
@@ -392,6 +588,9 @@ function CountryScoreCatalog({
                 </span>
               </div>
             </div>
+            <div style={{ marginTop: 6, fontSize: 12, color: c.textSecondary }}>
+              {t("消费贷总量")} {formatCatalogLoan(row.loanBn)}
+            </div>
             <div style={{ marginTop: 6, fontSize: 12, lineHeight: 1.55 }}>
               <span style={{ color: coverageBandColor(core?.coverage ?? null, c.textSecondary) }}>
                 {t("宏观环境")} {formatCatalogScore(core?.score ?? null)} · {t("覆盖")} {formatCatalogCoverage(core?.coverage ?? null)}
@@ -413,11 +612,12 @@ function CountryScoreCatalog({
 
   return (
     <div style={{ width: "100%", overflowX: "auto" }}>
-      <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 860 }}>
+      <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 980 }}>
         <thead>
           <tr>
             <th style={head}>{t("名次")}</th>
             <th style={head}>{t("国家")}</th>
+            <th style={head}>{t("消费贷总量")}</th>
             <th style={head}>{t("总分")}</th>
             <th style={head}>{t("覆盖")}</th>
             <th style={head}>{t("宏观环境")}</th>
@@ -452,6 +652,7 @@ function CountryScoreCatalog({
                   {row.name}
                   <span style={{ marginLeft: 6, fontWeight: 400, color: c.textTertiary }}>{row.code}</span>
                 </td>
+                <td style={cell}>{formatCatalogLoan(row.loanBn)}</td>
                 <td style={{ ...cell, color: coverageBandColor(detail?.coverage ?? null, c.text), fontWeight: 650 }}>
                   {row.score == null ? "—" : Math.round(row.score)}
                 </td>
