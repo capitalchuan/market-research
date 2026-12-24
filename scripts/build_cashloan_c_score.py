@@ -2,6 +2,8 @@
 """Pull C-card inputs from the V7.7.4 sources and write the local workbook plus app JSON.
 
 Missing readings stay blank. They are not filled with 0 or 50.
+The country total uses the V7.7.6 original-weight formula:
+sum(valid standard score × original weight) / 100.
 """
 
 from __future__ import annotations
@@ -736,11 +738,13 @@ def main():
                 "score": sum(it["score"] * it["weight"] for it in got) / weight,
                 "coverage": weight / full,
             }
-        present = [(name, blocks[name]) for name in ("core", "market", "access") if blocks[name]]
-        if present:
-            wsum = sum(BLOCK_W[name] for name, _ in present)
-            total = sum(BLOCK_W[name] * row["score"] for name, row in present) / wsum
-            coverage = sum(BLOCK_W[name] * row["coverage"] for name, row in present)
+        scored = [it for it in items if it["score"] is not None]
+        if scored:
+            total = sum(
+                it["score"] * BLOCK_W[it["block"]] * it["weight"] / 100
+                for it in scored
+            )
+            coverage = sum(BLOCK_W[it["block"]] * it["weight"] / 100 for it in scored)
         else:
             total = None
             coverage = 0
@@ -764,7 +768,7 @@ def main():
 def write_json(records):
     payload = {
         "asOf": ASOF,
-        "rule": "CHUAN C卡 V7.7.4",
+        "rule": "CHUAN C卡 V7.7.6",
         "observation": OBS,
         "weights": {"core": 40, "market": 20, "access": 40},
         "countries": {},
@@ -973,8 +977,8 @@ def write_workbook(records, priv_latest, cagr, pop, branches, urban, peer_iso, i
 
     note = wb.create_sheet("计算说明")
     lines = [
-        "综合分 = 已覆盖块的加权平均。宏观环境 40%，市场规模 20%，准入 40%。",
-        "块内分 = 已有标准分的项，按现金贷权重加权。没有读数的项不进分子，也不进分母。",
+        "综合分 = Σ(有效标准分 × 原权重) ÷ 100。宏观环境 40%，市场规模 20%，准入 40%。原权重 = 块权重 × 块内权重 / 100。",
+        "块内分 = 已有标准分的项，按现金贷权重加权，只用于展示该块。没有读数的项不写 0 或 50，原权重留在总分 100% 里，没有贡献。",
         "不把缺失写成 0 或 50。监管首页不是参数值。",
         "分位使用并列平均秩：(平均名次-1)/(样本数-1)。样本只含规则连接器里的非汇总经济体。",
         "准入先用已打开的官方原数。官方三项不齐时，A1 用 E；没有官方利率上限时，A2 用 M6/M7 与 E；没有官方汇出成本时，A3 用 E 与汇率。E 只用来自 2026-12-18 Google Play 金融免费榜的个数和全球安装档下限。封面数字和 iPhone 个数都不进入 E。榜上没有现金贷应用、或没有安装档的，E 不计算，不写 0。",

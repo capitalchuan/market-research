@@ -148,8 +148,8 @@ WGI法治: "WGI rule of law",
 牌照与外资准入: "License and foreign entry",
 利率与费用空间: "Rate and fee room",
 汇出与税务: "Repatriation and tax",
-"现金贷 C 卡按规则 V7.7.4：宏观环境 40%、市场规模 20%、准入 40%。没有读数的块或子项不进分子和分母，不补 0。":
-    "Cash-loan C score, rule V7.7.4: macro conditions 40%, market size 20%, market access 40%. A block or item with no reading is left out of both the numerator and the denominator. It is not filled with 0.",
+"现金贷 C 卡按规则 V7.7.6：宏观环境 40%、市场规模 20%、准入 40%。综合分 = Σ(有效标准分 × 原权重) ÷ 100。缺项不写 0，原权重留在 100% 里。":
+    "Cash-loan C score, rule V7.7.6: macro conditions 40%, market size 20%, market access 40%. Total = sum of each valid standard score times its original weight, divided by 100. A missing item is not written as 0; its original weight stays in the 100% total.",
 "宏观环境 18 项、市场规模 7 项。分位项用规则连接器里的非汇总经济体做同行。":
     "Eighteen macro items and seven market-size items. Percentiles use the non-aggregate economies in the rule connector.",
 "准入先用已打开且三项齐全的官方原数，否则用 E。E 只计 2026-12-18 该国 Google Play 金融免费榜里筛过的现金贷应用个数，以及这些应用的全球安装档下限。封面数字和 iPhone 个数不进入 E。榜上没有留下应用的国家不把准入写成 0。":

@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-18",
-  "rule": "CHUAN C卡 V7.7.4",
+  "rule": "CHUAN C卡 V7.7.6",
   "observation": "2026-12-17",
   "weights": {
     "core": 40,
@@ -11,7 +11,7 @@
     "AE": {
       "iso3": "ARE",
       "name": "United Arab Emirates",
-      "total": 69.6546,
+      "total": 59.3022,
       "coverage": 86.6,
       "blocks": {
         "core": {
@@ -285,7 +285,7 @@
     "AO": {
       "iso3": "AGO",
       "name": "Angola",
-      "total": 49.5185,
+      "total": 36.6954,
       "coverage": 72.4,
       "blocks": {
         "core": {
@@ -559,7 +559,7 @@
     "AR": {
       "iso3": "ARG",
       "name": "Argentina",
-      "total": 63.4951,
+      "total": 58.8946,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -833,7 +833,7 @@
     "BD": {
       "iso3": "BGD",
       "name": "Bangladesh",
-      "total": 52.4542,
+      "total": 48.194,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -1107,7 +1107,7 @@
     "BF": {
       "iso3": "BFA",
       "name": "Burkina Faso",
-      "total": 46.9121,
+      "total": 22.7102,
       "coverage": 48.8,
       "blocks": {
         "core": {
@@ -1378,7 +1378,7 @@
     "BH": {
       "iso3": "BHR",
       "name": "Bahrain",
-      "total": 66.482,
+      "total": 27.0434,
       "coverage": 40.6,
       "blocks": {
         "core": {
@@ -1649,7 +1649,7 @@
     "BJ": {
       "iso3": "BEN",
       "name": "Benin",
-      "total": 48.3209,
+      "total": 41.8976,
       "coverage": 88.8,
       "blocks": {
         "core": {
@@ -1923,7 +1923,7 @@
     "BR": {
       "iso3": "BRA",
       "name": "Brazil",
-      "total": 65.0779,
+      "total": 61.1094,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -2197,7 +2197,7 @@
     "BW": {
       "iso3": "BWA",
       "name": "Botswana",
-      "total": 57.4906,
+      "total": 29.6947,
       "coverage": 51.6,
       "blocks": {
         "core": {
@@ -2468,7 +2468,7 @@
     "CA": {
       "iso3": "CAN",
       "name": "Canada",
-      "total": 62.502,
+      "total": 50.9408,
       "coverage": 84.6,
       "blocks": {
         "core": {
@@ -2742,7 +2742,7 @@
     "CD": {
       "iso3": "COD",
       "name": "Congo, Dem. Rep.",
-      "total": 42.733,
+      "total": 20.9921,
       "coverage": 49.6,
       "blocks": {
         "core": {
@@ -3013,7 +3013,7 @@
     "CI": {
       "iso3": "CIV",
       "name": "Cote d'Ivoire",
-      "total": 45.8413,
+      "total": 36.6618,
       "coverage": 83.8,
       "blocks": {
         "core": {
@@ -3287,7 +3287,7 @@
     "CL": {
       "iso3": "CHL",
       "name": "Chile",
-      "total": 56.1882,
+      "total": 48.856,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -3561,7 +3561,7 @@
     "CM": {
       "iso3": "CMR",
       "name": "Cameroon",
-      "total": 49.7657,
+      "total": 38.7118,
       "coverage": 80.6,
       "blocks": {
         "core": {
@@ -3835,7 +3835,7 @@
     "CN": {
       "iso3": "CHN",
       "name": "China",
-      "total": 84.6478,
+      "total": 45.2128,
       "coverage": 53.6,
       "blocks": {
         "core": {
@@ -4106,7 +4106,7 @@
     "CO": {
       "iso3": "COL",
       "name": "Colombia",
-      "total": 69.9775,
+      "total": 66.7072,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -4380,7 +4380,7 @@
     "DE": {
       "iso3": "DEU",
       "name": "Germany",
-      "total": 77.0207,
+      "total": 37.5541,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -4651,7 +4651,7 @@
     "DZ": {
       "iso3": "DZA",
       "name": "Algeria",
-      "total": 54.6904,
+      "total": 49.4293,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -4925,7 +4925,7 @@
     "EG": {
       "iso3": "EGY",
       "name": "Egypt, Arab Rep.",
-      "total": 48.8279,
+      "total": 46.0037,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -5199,7 +5199,7 @@
     "ES": {
       "iso3": "ESP",
       "name": "Spain",
-      "total": 65.1649,
+      "total": 56.6708,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -5473,7 +5473,7 @@
     "ET": {
       "iso3": "ETH",
       "name": "Ethiopia",
-      "total": 40.2438,
+      "total": 31.261,
       "coverage": 80.6,
       "blocks": {
         "core": {
@@ -5747,7 +5747,7 @@
     "FR": {
       "iso3": "FRA",
       "name": "France",
-      "total": 75.5637,
+      "total": 36.628,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -6018,7 +6018,7 @@
     "GA": {
       "iso3": "GAB",
       "name": "Gabon",
-      "total": 53.8984,
+      "total": 38.9337,
       "coverage": 74.8,
       "blocks": {
         "core": {
@@ -6292,7 +6292,7 @@
     "GB": {
       "iso3": "GBR",
       "name": "United Kingdom",
-      "total": 57.9376,
+      "total": 46.9207,
       "coverage": 85.6,
       "blocks": {
         "core": {
@@ -6566,7 +6566,7 @@
     "GH": {
       "iso3": "GHA",
       "name": "Ghana",
-      "total": 57.6751,
+      "total": 51.8455,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -6840,7 +6840,7 @@
     "HK": {
       "iso3": "HKG",
       "name": "Hong Kong SAR, China",
-      "total": 67.7961,
+      "total": 62.6482,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -7114,7 +7114,7 @@
     "ID": {
       "iso3": "IDN",
       "name": "Indonesia",
-      "total": 77.7087,
+      "total": 73.5944,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -7388,7 +7388,7 @@
     "IE": {
       "iso3": "IRL",
       "name": "Ireland",
-      "total": 51.8557,
+      "total": 44.023,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -7662,7 +7662,7 @@
     "IL": {
       "iso3": "ISR",
       "name": "Israel",
-      "total": 73.2335,
+      "total": 39.1189,
       "coverage": 53.6,
       "blocks": {
         "core": {
@@ -7933,7 +7933,7 @@
     "IN": {
       "iso3": "IND",
       "name": "India",
-      "total": 83.6592,
+      "total": 76.4845,
       "coverage": 90.6,
       "blocks": {
         "core": {
@@ -8207,7 +8207,7 @@
     "IQ": {
       "iso3": "IRQ",
       "name": "Iraq",
-      "total": 40.9614,
+      "total": 34.6384,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -8481,7 +8481,7 @@
     "IR": {
       "iso3": "IRN",
       "name": "Iran, Islamic Rep.",
-      "total": 60.8879,
+      "total": 21.3589,
       "coverage": 34.8,
       "blocks": {
         "core": {
@@ -8752,7 +8752,7 @@
     "IT": {
       "iso3": "ITA",
       "name": "Italy",
-      "total": 73.3339,
+      "total": 37.1094,
       "coverage": 50.6,
       "blocks": {
         "core": {
@@ -9023,7 +9023,7 @@
     "JO": {
       "iso3": "JOR",
       "name": "Jordan",
-      "total": 73.2049,
+      "total": 39.3382,
       "coverage": 53.6,
       "blocks": {
         "core": {
@@ -9294,7 +9294,7 @@
     "JP": {
       "iso3": "JPN",
       "name": "Japan",
-      "total": 83.8618,
+      "total": 40.7352,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -9565,7 +9565,7 @@
     "KE": {
       "iso3": "KEN",
       "name": "Kenya",
-      "total": 73.1024,
+      "total": 69.1424,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -9839,7 +9839,7 @@
     "KG": {
       "iso3": "KGZ",
       "name": "Kyrgyz Republic",
-      "total": 51.8452,
+      "total": 41.4134,
       "coverage": 80.4,
       "blocks": {
         "core": {
@@ -10113,7 +10113,7 @@
     "KR": {
       "iso3": "KOR",
       "name": "Korea, Rep.",
-      "total": 79.5847,
+      "total": 42.4326,
       "coverage": 53.6,
       "blocks": {
         "core": {
@@ -10384,7 +10384,7 @@
     "KW": {
       "iso3": "KWT",
       "name": "Kuwait",
-      "total": 70.6516,
+      "total": 61.5223,
       "coverage": 88.0,
       "blocks": {
         "core": {
@@ -10658,7 +10658,7 @@
     "KZ": {
       "iso3": "KAZ",
       "name": "Kazakhstan",
-      "total": 73.0169,
+      "total": 64.4905,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -10932,7 +10932,7 @@
     "LB": {
       "iso3": "LBN",
       "name": "Lebanon",
-      "total": 56.6127,
+      "total": 22.9538,
       "coverage": 40.2,
       "blocks": {
         "core": {
@@ -11203,7 +11203,7 @@
     "LK": {
       "iso3": "LKA",
       "name": "Sri Lanka",
-      "total": 67.1925,
+      "total": 56.2883,
       "coverage": 82.6,
       "blocks": {
         "core": {
@@ -11477,7 +11477,7 @@
     "LY": {
       "iso3": "LBY",
       "name": "Libya",
-      "total": 55.006,
+      "total": 20.9181,
       "coverage": 38.6,
       "blocks": {
         "core": {
@@ -11748,7 +11748,7 @@
     "MA": {
       "iso3": "MAR",
       "name": "Morocco",
-      "total": 60.8693,
+      "total": 29.4461,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -12019,7 +12019,7 @@
     "MG": {
       "iso3": "MDG",
       "name": "Madagascar",
-      "total": 35.4062,
+      "total": 18.0364,
       "coverage": 51.6,
       "blocks": {
         "core": {
@@ -12290,7 +12290,7 @@
     "ML": {
       "iso3": "MLI",
       "name": "Mali",
-      "total": 51.8562,
+      "total": 22.6886,
       "coverage": 43.8,
       "blocks": {
         "core": {
@@ -12561,7 +12561,7 @@
     "MN": {
       "iso3": "MNG",
       "name": "Mongolia",
-      "total": 58.1753,
+      "total": 47.8263,
       "coverage": 80.4,
       "blocks": {
         "core": {
@@ -12835,7 +12835,7 @@
     "MU": {
       "iso3": "MUS",
       "name": "Mauritius",
-      "total": 63.1708,
+      "total": 57.2893,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -13109,7 +13109,7 @@
     "MX": {
       "iso3": "MEX",
       "name": "Mexico",
-      "total": 78.5597,
+      "total": 74.6212,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -13383,7 +13383,7 @@
     "MY": {
       "iso3": "MYS",
       "name": "Malaysia",
-      "total": 74.5973,
+      "total": 69.2341,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -13657,7 +13657,7 @@
     "MZ": {
       "iso3": "MOZ",
       "name": "Mozambique",
-      "total": 56.0584,
+      "total": 51.8601,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -13931,7 +13931,7 @@
     "NA": {
       "iso3": "NAM",
       "name": "Namibia",
-      "total": 54.9193,
+      "total": 50.6819,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -14205,7 +14205,7 @@
     "NG": {
       "iso3": "NGA",
       "name": "Nigeria",
-      "total": 72.6217,
+      "total": 68.5218,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -14479,7 +14479,7 @@
     "NL": {
       "iso3": "NLD",
       "name": "Netherlands",
-      "total": 75.0016,
+      "total": 36.481,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -14750,7 +14750,7 @@
     "OM": {
       "iso3": "OMN",
       "name": "Oman",
-      "total": 70.5541,
+      "total": 33.5788,
       "coverage": 47.6,
       "blocks": {
         "core": {
@@ -15021,7 +15021,7 @@
     "PE": {
       "iso3": "PER",
       "name": "Peru",
-      "total": 70.9254,
+      "total": 66.6598,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -15295,7 +15295,7 @@
     "PH": {
       "iso3": "PHL",
       "name": "Philippines",
-      "total": 83.0218,
+      "total": 74.7504,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -15569,7 +15569,7 @@
     "PK": {
       "iso3": "PAK",
       "name": "Pakistan",
-      "total": 55.2013,
+      "total": 51.1139,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -15843,7 +15843,7 @@
     "PL": {
       "iso3": "POL",
       "name": "Poland",
-      "total": 72.9227,
+      "total": 35.2785,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -16114,7 +16114,7 @@
     "PS": {
       "iso3": "PSE",
       "name": "West Bank and Gaza",
-      "total": 43.6704,
+      "total": 21.1777,
       "coverage": 45.2,
       "blocks": {
         "core": {
@@ -16385,7 +16385,7 @@
     "PT": {
       "iso3": "PRT",
       "name": "Portugal",
-      "total": 77.6545,
+      "total": 37.7202,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -16656,7 +16656,7 @@
     "QA": {
       "iso3": "QAT",
       "name": "Qatar",
-      "total": 67.3574,
+      "total": 55.0103,
       "coverage": 83.6,
       "blocks": {
         "core": {
@@ -16930,7 +16930,7 @@
     "RU": {
       "iso3": "RUS",
       "name": "Russian Federation",
-      "total": 72.1619,
+      "total": 66.4512,
       "coverage": 89.6,
       "blocks": {
         "core": {
@@ -17204,7 +17204,7 @@
     "RW": {
       "iso3": "RWA",
       "name": "Rwanda",
-      "total": 41.8067,
+      "total": 34.3781,
       "coverage": 83.6,
       "blocks": {
         "core": {
@@ -17478,7 +17478,7 @@
     "SA": {
       "iso3": "SAU",
       "name": "Saudi Arabia",
-      "total": 59.3342,
+      "total": 47.3069,
       "coverage": 84.6,
       "blocks": {
         "core": {
@@ -17752,7 +17752,7 @@
     "SD": {
       "iso3": "SDN",
       "name": "Sudan",
-      "total": 36.241,
+      "total": 20.3358,
       "coverage": 64.2,
       "blocks": {
         "core": {
@@ -18026,7 +18026,7 @@
     "SE": {
       "iso3": "SWE",
       "name": "Sweden",
-      "total": 58.3718,
+      "total": 28.2037,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -18297,7 +18297,7 @@
     "SG": {
       "iso3": "SGP",
       "name": "Singapore",
-      "total": 69.3838,
+      "total": 60.8764,
       "coverage": 89.6,
       "blocks": {
         "core": {
@@ -18571,7 +18571,7 @@
     "SN": {
       "iso3": "SEN",
       "name": "Senegal",
-      "total": 52.0633,
+      "total": 42.2568,
       "coverage": 83.8,
       "blocks": {
         "core": {
@@ -18845,7 +18845,7 @@
     "TH": {
       "iso3": "THA",
       "name": "Thailand",
-      "total": 77.8185,
+      "total": 72.7495,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -19119,7 +19119,7 @@
     "TJ": {
       "iso3": "TJK",
       "name": "Tajikistan",
-      "total": 50.0844,
+      "total": 21.6905,
       "coverage": 43.4,
       "blocks": {
         "core": {
@@ -19390,7 +19390,7 @@
     "TM": {
       "iso3": "TKM",
       "name": "Turkmenistan",
-      "total": 66.3752,
+      "total": 37.7882,
       "coverage": 63.6,
       "blocks": {
         "core": {
@@ -19664,7 +19664,7 @@
     "TN": {
       "iso3": "TUN",
       "name": "Tunisia",
-      "total": 59.0298,
+      "total": 27.3832,
       "coverage": 46.6,
       "blocks": {
         "core": {
@@ -19935,7 +19935,7 @@
     "TR": {
       "iso3": "TUR",
       "name": "Turkiye",
-      "total": 65.8601,
+      "total": 31.658,
       "coverage": 48.6,
       "blocks": {
         "core": {
@@ -20206,7 +20206,7 @@
     "TW": {
       "iso3": "",
       "name": "TW",
-      "total": 20.0,
+      "total": 6.4,
       "coverage": 32.0,
       "blocks": {
         "core": null,
@@ -20474,7 +20474,7 @@
     "TZ": {
       "iso3": "TZA",
       "name": "Tanzania",
-      "total": 65.6088,
+      "total": 60.6304,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -20748,7 +20748,7 @@
     "UG": {
       "iso3": "UGA",
       "name": "Uganda",
-      "total": 56.8758,
+      "total": 51.322,
       "coverage": 86.6,
       "blocks": {
         "core": {
@@ -21022,7 +21022,7 @@
     "US": {
       "iso3": "USA",
       "name": "United States",
-      "total": 80.9682,
+      "total": 71.9341,
       "coverage": 88.6,
       "blocks": {
         "core": {
@@ -21296,7 +21296,7 @@
     "UZ": {
       "iso3": "UZB",
       "name": "Uzbekistan",
-      "total": 61.3902,
+      "total": 57.2216,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -21570,7 +21570,7 @@
     "VN": {
       "iso3": "VNM",
       "name": "Viet Nam",
-      "total": 76.9219,
+      "total": 71.5427,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -21844,7 +21844,7 @@
     "YE": {
       "iso3": "YEM",
       "name": "Yemen, Rep.",
-      "total": 44.2876,
+      "total": 11.7604,
       "coverage": 26.6,
       "blocks": {
         "core": {
@@ -22115,7 +22115,7 @@
     "ZA": {
       "iso3": "ZAF",
       "name": "South Africa",
-      "total": 61.7322,
+      "total": 57.4486,
       "coverage": 93.6,
       "blocks": {
         "core": {
@@ -22389,7 +22389,7 @@
     "ZM": {
       "iso3": "ZMB",
       "name": "Zambia",
-      "total": 52.5642,
+      "total": 49.311,
       "coverage": 91.6,
       "blocks": {
         "core": {
@@ -22663,7 +22663,7 @@
     "ZW": {
       "iso3": "ZWE",
       "name": "Zimbabwe",
-      "total": 56.0968,
+      "total": 43.381,
       "coverage": 76.4,
       "blocks": {
         "core": {
